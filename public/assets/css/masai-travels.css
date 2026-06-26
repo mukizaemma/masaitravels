@@ -1,0 +1,1749 @@
+/* Masai Business Travels — distinct black & gold brand layer */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+:root {
+    --mt-black: #0a0a0a;
+    --mt-charcoal: #141414;
+    --mt-graphite: #1e1e1e;
+    --mt-gold: #d4af37;
+    --mt-gold-light: #e8c96a;
+    --mt-gold-dark: #a8892b;
+    --mt-silver: #c0c0c0;
+    --mt-muted: #8a8a8a;
+    --mt-radius: 4px;
+    --mt-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+    --mt-font: "Source Sans 3", system-ui, sans-serif;
+    --mt-display: "Playfair Display", Georgia, serif;
+
+    /* Map legacy KDR tokens for template compatibility */
+    --kdr-navy: var(--mt-charcoal);
+    --kdr-navy-dark: var(--mt-black);
+    --kdr-navy-mid: var(--mt-graphite);
+    --kdr-gold: var(--mt-gold);
+    --kdr-gold-dark: var(--mt-gold-dark);
+    --kdr-gold-light: var(--mt-gold-light);
+    --kdr-cream: #f5f3ee;
+    --kdr-slate: var(--mt-muted);
+    --kdr-black: var(--mt-black);
+    --kdr-radius: var(--mt-radius);
+    --kdr-shadow: var(--mt-shadow);
+    --kdr-font: var(--mt-font);
+    --kdr-display: var(--mt-display);
+}
+
+/* Override template cyan/blue after style.css loads */
+body.masai-travels {
+    --theme-color: var(--mt-gold);
+    --title-color: var(--mt-gold);
+}
+
+body.masai-travels.theme-light {
+    --title-color: var(--mt-black);
+}
+
+/* ── Dark theme (default for Masai) ── */
+body.masai-travels.theme-dark {
+    font-family: var(--mt-font);
+    color: #e8e8e8;
+    background: var(--mt-black);
+}
+
+body.masai-travels.theme-dark .th-header {
+    background: rgba(10, 10, 10, 0.97);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+body.masai-travels.theme-dark .main-menu a {
+    color: #f0f0f0 !important;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+}
+
+body.masai-travels.theme-dark .main-menu a:hover,
+body.masai-travels.theme-dark .main-menu a.active {
+    color: var(--mt-gold) !important;
+}
+
+body.masai-travels.theme-dark .kdr-hero,
+body.masai-travels.theme-dark .kdr-hero-split {
+    background: linear-gradient(160deg, #000 0%, var(--mt-charcoal) 40%, #1a1510 100%);
+    min-height: 92vh;
+    position: relative;
+}
+
+body.masai-travels.theme-dark .kdr-hero::before,
+body.masai-travels.theme-dark .kdr-hero-split::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, transparent 49.5%, rgba(212, 175, 55, 0.15) 50%, transparent 50.5%),
+        radial-gradient(ellipse at 20% 80%, rgba(212, 175, 55, 0.12), transparent 55%);
+    pointer-events: none;
+}
+
+body.masai-travels.theme-dark .kdr-hero h1,
+body.masai-travels.theme-dark .kdr-hero-split__title {
+    font-family: var(--mt-display);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+}
+
+body.masai-travels.theme-dark .kdr-hero .lead,
+body.masai-travels.theme-dark .kdr-hero-split__subtitle {
+    color: var(--mt-silver);
+}
+
+body.masai-travels.theme-dark .kdr-section-title {
+    font-family: var(--mt-display);
+    color: #fff;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+body.masai-travels.theme-dark .kdr-section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 2px;
+    background: var(--mt-gold);
+    margin-top: 10px;
+}
+
+body.masai-travels.theme-dark #featured-rentals,
+body.masai-travels.theme-dark .kdr-marketing-band {
+    background: var(--mt-charcoal);
+}
+
+body.masai-travels.theme-dark .kdr-card,
+body.masai-travels.theme-dark .kdr-car-card {
+    background: var(--mt-graphite);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: var(--mt-radius);
+    box-shadow: var(--mt-shadow);
+    color: #e0e0e0;
+}
+
+body.masai-travels.theme-dark .kdr-car-card__price {
+    color: var(--mt-gold);
+    font-weight: 700;
+}
+
+body.masai-travels.theme-dark .text-muted {
+    color: var(--mt-muted) !important;
+}
+
+body.masai-travels.theme-dark .footer-wrapper {
+    background: #000;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+body.masai-travels.theme-dark .modal-content {
+    background: var(--mt-graphite);
+    color: #eee;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+body.masai-travels.theme-dark .form-control,
+body.masai-travels.theme-dark .form-select {
+    background: var(--mt-charcoal);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+body.masai-travels.theme-dark .form-control:focus,
+body.masai-travels.theme-dark .form-select:focus {
+    border-color: var(--mt-gold);
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.2);
+}
+
+/* ── Light theme ── */
+body.masai-travels.theme-light {
+    font-family: var(--mt-font);
+    color: var(--mt-charcoal);
+    background: #faf9f7;
+}
+
+body.masai-travels.theme-light .th-header {
+    background: #fff;
+    border-bottom: 2px solid var(--mt-black);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+}
+
+body.masai-travels.theme-light .main-menu a {
+    color: var(--mt-black) !important;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+}
+
+body.masai-travels.theme-light .main-menu a:hover,
+body.masai-travels.theme-light .main-menu a.active {
+    color: var(--mt-gold-dark) !important;
+}
+
+body.masai-travels.theme-light .kdr-hero,
+body.masai-travels.theme-light .kdr-hero-split {
+    background: linear-gradient(135deg, #fff 0%, #f0ebe0 50%, #e8dfc8 100%);
+    min-height: 88vh;
+}
+
+body.masai-travels.theme-light .kdr-hero h1,
+body.masai-travels.theme-light .kdr-hero-split__title {
+    font-family: var(--mt-display);
+    color: var(--mt-black);
+    font-weight: 700;
+}
+
+body.masai-travels.theme-light .kdr-hero .lead,
+body.masai-travels.theme-light .kdr-hero-split__subtitle {
+    color: #444;
+}
+
+body.masai-travels.theme-light .kdr-section-title {
+    font-family: var(--mt-display);
+    color: var(--mt-black);
+}
+
+body.masai-travels.theme-light .kdr-card,
+body.masai-travels.theme-light .kdr-car-card {
+    background: #fff;
+    border: 1px solid #e0dcd4;
+    border-radius: var(--mt-radius);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+body.masai-travels.theme-light .kdr-car-card__price {
+    color: var(--mt-gold-dark);
+    font-weight: 700;
+}
+
+/* ── Shared buttons ── */
+body.masai-travels .th-btn,
+body.masai-travels .btn-kdr-primary {
+    background: var(--mt-gold) !important;
+    color: var(--mt-black) !important;
+    border: none !important;
+    border-radius: 2px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.8rem !important;
+    padding: 14px 32px !important;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35) !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+}
+
+body.masai-travels .th-btn:hover,
+body.masai-travels .btn-kdr-primary:hover {
+    background: var(--mt-black) !important;
+    color: var(--mt-gold) !important;
+    border: 1px solid var(--mt-gold) !important;
+    transform: translateY(-1px);
+    box-shadow: none !important;
+}
+
+body.masai-travels .btn-kdr-outline:hover {
+    background: var(--mt-gold) !important;
+    color: var(--mt-black) !important;
+    border-color: var(--mt-gold) !important;
+}
+
+body.masai-travels .th-btn.th-icon::after,
+body.masai-travels .th-btn.th-icon:after {
+    display: none !important;
+}
+
+body.masai-travels .btn-kdr-outline {
+    background: transparent !important;
+    color: var(--mt-gold) !important;
+    border: 1px solid var(--mt-gold) !important;
+    border-radius: 2px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.8rem !important;
+}
+
+body.masai-travels.theme-light .btn-kdr-outline {
+    color: var(--mt-black) !important;
+    border-color: var(--mt-black) !important;
+}
+
+/* WhatsApp float */
+body.masai-travels .kdr-whatsapp-float {
+    background: #25d366;
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+}
+
+/* Package cards in booking modal */
+body.masai-travels .kdr-package-card__body {
+    border-radius: var(--mt-radius);
+}
+
+body.masai-travels.theme-dark .kdr-package-card input:checked + .kdr-package-card__body {
+    border-color: var(--mt-gold);
+    background: rgba(212, 175, 55, 0.1);
+}
+
+body.masai-travels .kdr-package-card__price {
+    color: var(--mt-gold);
+}
+
+/* Availability alert */
+.mt-availability-alert {
+    border-radius: var(--mt-radius);
+    font-size: 0.9rem;
+}
+
+body.masai-travels.theme-dark .mt-availability-alert--warn {
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: var(--mt-gold-light);
+}
+
+body.masai-travels.theme-dark .mt-availability-alert--ok {
+    background: rgba(40, 167, 69, 0.12);
+    border: 1px solid rgba(40, 167, 69, 0.35);
+    color: #7dcea0;
+}
+
+/* Fleet highlight strip on home */
+.mt-fleet-showcase {
+    background: var(--mt-graphite);
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+body.masai-travels.theme-light .mt-fleet-showcase {
+    background: #fff;
+    border-color: #e0dcd4;
+}
+
+.mt-fleet-showcase img {
+    border-radius: var(--mt-radius);
+    box-shadow: var(--mt-shadow);
+}
+
+/* Partner CTA */
+.mt-partner-cta {
+    background: linear-gradient(135deg, var(--mt-black), var(--mt-graphite));
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: var(--mt-radius);
+    padding: 3rem 2rem;
+}
+
+body.masai-travels.theme-light .mt-partner-cta {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    color: #fff;
+}
+
+/* Car calendar admin */
+.mt-cal-day {
+    min-height: 64px;
+    border: 1px solid #dee2e6;
+    padding: 6px;
+    font-size: 0.8rem;
+}
+
+.mt-cal-day--full {
+    background: #f8d7da;
+}
+
+.mt-cal-day--partial {
+    background: #fff3cd;
+}
+
+.mt-cal-day--open {
+    background: #d4edda;
+}
+
+/* Scroll reveal subtle */
+body.masai-travels .kdr-car-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.masai-travels .kdr-car-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Preloader accent */
+body.masai-travels .preloader {
+    background: var(--mt-black);
+}
+
+/* ── Layout polish ── */
+body.masai-travels .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+body.masai-travels .text-primary {
+    color: var(--mt-gold) !important;
+}
+
+/* ── Hero (split) ── */
+body.masai-travels.theme-dark .kdr-hero-split__eyebrow {
+    color: var(--mt-gold);
+    border-color: rgba(212, 175, 55, 0.35);
+    background: rgba(212, 175, 55, 0.08);
+}
+
+body.masai-travels.theme-dark .kdr-hero-split__title-accent {
+    color: var(--mt-gold-light);
+}
+
+body.masai-travels.theme-dark .kdr-hero-split__sub,
+body.masai-travels.theme-dark .kdr-hero-split__sub strong {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+body.masai-travels.theme-dark .kdr-hero-split__trust li {
+    color: rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.masai-travels.theme-dark .kdr-hero-split__trust i {
+    color: var(--mt-gold);
+}
+
+body.masai-travels .kdr-hero-btn--primary {
+    background: var(--mt-gold) !important;
+    color: var(--mt-black) !important;
+}
+
+body.masai-travels .kdr-hero-btn--ghost {
+    border-color: rgba(212, 175, 55, 0.5) !important;
+    color: #fff !important;
+}
+
+body.masai-travels.theme-light .kdr-hero-btn--ghost {
+    color: var(--mt-black) !important;
+    border-color: var(--mt-black) !important;
+}
+
+body.masai-travels .kdr-hero-visual__badge {
+    background: rgba(10, 10, 10, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #fff;
+}
+
+body.masai-travels .kdr-hero-visual__badge--price {
+    color: var(--mt-gold-light);
+}
+
+/* ── Services / marketing band ── */
+body.masai-travels.theme-dark .mt-services-band {
+    background: var(--mt-black);
+    border-top: 1px solid rgba(212, 175, 55, 0.12);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+}
+
+body.masai-travels.theme-dark .kdr-marketing-band__eyebrow {
+    color: var(--mt-gold);
+}
+
+body.masai-travels.theme-dark .kdr-marketing-band__title {
+    color: #fff;
+    white-space: normal;
+    text-wrap: balance;
+    font-family: var(--mt-display);
+    font-weight: 700;
+}
+
+body.masai-travels.theme-dark .kdr-marketing-band__lead {
+    color: var(--mt-muted);
+}
+
+body.masai-travels.theme-dark .kdr-marketing-band__item {
+    background: var(--mt-graphite);
+    border: 1px solid rgba(212, 175, 55, 0.12);
+    border-radius: var(--mt-radius);
+    padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+body.masai-travels.theme-dark .kdr-marketing-band__item:hover {
+    border-color: rgba(212, 175, 55, 0.35);
+    transform: translateY(-2px);
+}
+
+body.masai-travels.theme-dark .kdr-marketing-band__icon {
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--mt-gold);
+    border-radius: var(--mt-radius);
+    width: 48px;
+    height: 48px;
+}
+
+body.masai-travels.theme-dark .kdr-marketing-band__item-title {
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+body.masai-travels.theme-dark .kdr-marketing-band__item-text {
+    color: var(--mt-muted);
+    line-height: 1.5;
+}
+
+body.masai-travels.theme-dark .kdr-marketing-band__social-proof {
+    color: var(--mt-muted);
+}
+
+body.masai-travels.theme-dark .kdr-marketing-band__social-proof a {
+    color: var(--mt-gold-light);
+}
+
+body.masai-travels .mt-services-grid {
+    gap: 1.25rem;
+}
+
+@media (min-width: 992px) {
+    body.masai-travels .mt-services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ── Section headers ── */
+.mt-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.mt-section-head__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--mt-gold);
+    margin-bottom: 0.5rem;
+}
+
+body.masai-travels.theme-dark .mt-home-fleet {
+    background: var(--mt-charcoal);
+}
+
+body.masai-travels.theme-light .mt-home-fleet {
+    background: #fff;
+}
+
+/* ── Car cards ── */
+body.masai-travels .kdr-car-card__media img {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+body.masai-travels.theme-dark .kdr-car-card__title a {
+    color: #fff;
+}
+
+body.masai-travels.theme-dark .kdr-car-card__meta {
+    color: var(--mt-muted);
+}
+
+body.masai-travels.theme-dark .kdr-car-card__badge {
+    background: rgba(10, 10, 10, 0.8);
+    color: var(--mt-gold-light);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* ── Partner CTA (refined) ── */
+.mt-partner-cta {
+    padding: 2rem 2.25rem;
+    border-radius: var(--mt-radius);
+}
+
+.mt-partner-cta__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--mt-gold);
+}
+
+/* ── Home trust strip ── */
+body.masai-travels.theme-dark .mt-home-trust {
+    background: var(--mt-black);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mt-trust-card {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--mt-radius);
+    text-align: center;
+    height: 100%;
+}
+
+body.masai-travels.theme-dark .mt-trust-card {
+    background: var(--mt-graphite);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.masai-travels.theme-light .mt-trust-card {
+    background: #fff;
+    border: 1px solid #ebe6dc;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.mt-trust-card__icon {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--mt-radius);
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--mt-gold);
+    font-size: 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.mt-trust-card__title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+body.masai-travels.theme-dark .mt-trust-card__title {
+    color: #fff;
+}
+
+.mt-trust-card__text {
+    font-size: 0.82rem;
+    color: var(--mt-muted);
+    line-height: 1.45;
+}
+
+/* ── Footer — kill template blue, stay black & gold ── */
+body.masai-travels .footer-wrapper.bg-title,
+body.masai-travels .footer-wrapper {
+    background: linear-gradient(180deg, var(--mt-charcoal) 0%, #000 100%) !important;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+body.masai-travels .footer-wrapper.bg-title::before {
+    background:
+        radial-gradient(ellipse 60% 40% at 80% 0%, rgba(212, 175, 55, 0.1), transparent 55%),
+        radial-gradient(ellipse 40% 30% at 10% 100%, rgba(212, 175, 55, 0.05), transparent 50%);
+}
+
+body.masai-travels .copyright-wrap {
+    background: #000 !important;
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+body.masai-travels .copyright-text,
+body.masai-travels .copyright-text a {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+body.masai-travels .copyright-text a:hover {
+    color: var(--mt-gold) !important;
+}
+
+body.masai-travels .footer-widget .widget_title {
+    font-family: var(--mt-display);
+    color: #fff;
+}
+
+body.masai-travels .footer-widget .widget_title::after {
+    background: var(--mt-gold);
+}
+
+body.masai-travels .th-widget-about .about-text,
+body.masai-travels .footer-widget a,
+body.masai-travels .footer-menu a {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+body.masai-travels .footer-widget a:hover,
+body.masai-travels .footer-menu a:hover {
+    color: var(--mt-gold) !important;
+}
+
+body.masai-travels .footer-reviews-card {
+    border-color: rgba(212, 175, 55, 0.25);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* ── Why section (about & inner pages) ── */
+body.masai-travels.theme-dark .kdr-why-section__title {
+    color: #fff;
+    font-family: var(--mt-display);
+}
+
+body.masai-travels.theme-dark .kdr-why-section__eyebrow {
+    color: var(--mt-gold);
+}
+
+body.masai-travels.theme-dark .kdr-why-section__lead {
+    color: var(--mt-muted);
+}
+
+body.masai-travels.theme-dark .kdr-why-card {
+    background: rgba(20, 20, 20, 0.92);
+    border: 1px solid rgba(212, 175, 55, 0.12);
+}
+
+body.masai-travels.theme-dark .kdr-why-card__title {
+    color: #fff;
+}
+
+body.masai-travels.theme-dark .kdr-why-card__text {
+    color: var(--mt-muted);
+}
+
+body.masai-travels.theme-dark .kdr-why-card__icon {
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--mt-gold);
+}
+
+body.masai-travels .kdr-why-section--parallax {
+    min-height: auto;
+    padding: clamp(3rem, 8vh, 5rem) 0;
+}
+
+body.masai-travels .kdr-why-card {
+    background: rgba(20, 20, 20, 0.92);
+    border: 1px solid rgba(212, 175, 55, 0.12);
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem;
+}
+
+body.masai-travels .kdr-why-card__title {
+    color: #fff;
+}
+
+body.masai-travels .kdr-why-card__text {
+    color: var(--mt-muted);
+    padding-left: 0;
+}
+
+body.masai-travels.theme-light .kdr-why-card {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.masai-travels.theme-light .kdr-why-card__title {
+    color: var(--mt-black);
+}
+
+body.masai-travels.theme-light .kdr-why-card__text {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* ── Header logo spacing ── */
+body.masai-travels .header-logo img {
+    max-height: 56px;
+    width: auto;
+}
+
+/* ── Cinematic hero — full-bleed image, copy overlay ── */
+body.masai-travels .mt-hero-cinematic {
+    position: relative;
+    min-height: clamp(560px, 88vh, 820px);
+    padding: 0 !important;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: var(--mt-black) !important;
+}
+
+body.masai-travels .mt-hero-cinematic::before,
+body.masai-travels .mt-hero-cinematic::after {
+    display: none !important;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-split__bg {
+    display: none;
+}
+
+body.masai-travels .mt-hero-cinematic__media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(54vw, 720px);
+    z-index: 0;
+}
+
+body.masai-travels .mt-hero-cinematic__veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        102deg,
+        var(--mt-black) 0%,
+        var(--mt-black) 36%,
+        rgba(10, 10, 10, 0.94) 46%,
+        rgba(10, 10, 10, 0.55) 56%,
+        rgba(10, 10, 10, 0.15) 68%,
+        transparent 78%
+    );
+}
+
+body.masai-travels .mt-hero-cinematic__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+body.masai-travels .mt-hero-cinematic__copy {
+    max-width: 36rem;
+    padding: clamp(2.5rem, 7vh, 4.5rem) 0;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-split__eyebrow {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--mt-gold);
+    border-radius: 0;
+    padding: 0 0 0 0.85rem;
+    box-shadow: none;
+    margin-bottom: 1.35rem;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-split__eyebrow::before {
+    display: none;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-split__title {
+    font-size: clamp(2.2rem, 4.8vw, 3.65rem);
+    line-height: 1.08;
+    margin-bottom: 1.15rem;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-split__title-accent {
+    background: linear-gradient(120deg, var(--mt-gold-light), var(--mt-gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-split__sub {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    max-width: 32rem;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-split__actions {
+    margin-bottom: 1.5rem;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-btn {
+    border-radius: 2px !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.95rem 1.65rem !important;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-btn--ghost {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #fff !important;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-btn--ghost:hover {
+    border-color: var(--mt-gold) !important;
+    color: var(--mt-gold) !important;
+}
+
+body.masai-travels .mt-hero-cinematic .kdr-hero-split__trust li {
+    padding: 0.4rem 0.85rem;
+    border-radius: 2px;
+    font-size: 0.78rem;
+}
+
+/* Stats strip */
+.mt-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    margin-bottom: 1.65rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.22);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.mt-hero-stats__item {
+    min-width: 5rem;
+}
+
+.mt-hero-stats__value {
+    display: block;
+    font-family: var(--mt-display);
+    font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+    font-weight: 700;
+    color: var(--mt-gold);
+    line-height: 1.15;
+}
+
+.mt-hero-stats__label {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mt-muted);
+}
+
+/* Cinematic image layer */
+body.masai-travels .kdr-hero-visual--cinematic {
+    height: 100%;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+body.masai-travels .kdr-hero-visual--cinematic .kdr-hero-visual-swiper {
+    height: 100% !important;
+    min-height: 100%;
+    width: 100%;
+    aspect-ratio: unset;
+    border-radius: 0;
+    background: var(--mt-black);
+}
+
+body.masai-travels .kdr-hero-visual--cinematic .swiper-wrapper,
+body.masai-travels .kdr-hero-visual--cinematic .swiper-slide,
+body.masai-travels .kdr-hero-visual--cinematic .kdr-hero-visual__frame {
+    height: 100% !important;
+    min-height: 100%;
+}
+
+body.masai-travels .kdr-hero-visual--cinematic .kdr-hero-visual__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 42% center;
+    transform: none !important;
+}
+
+body.masai-travels .kdr-hero-visual--cinematic .swiper-slide-active .kdr-hero-visual__frame img {
+    transform: none !important;
+}
+
+@media (max-width: 991.98px) {
+    body.masai-travels .mt-hero-cinematic {
+        min-height: auto;
+        display: block;
+    }
+
+    body.masai-travels .mt-hero-cinematic__media {
+        position: relative;
+        width: 100%;
+        height: clamp(240px, 42vh, 380px);
+    }
+
+    body.masai-travels .mt-hero-cinematic__veil {
+        background: linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(10, 10, 10, 0.4) 55%,
+            var(--mt-black) 100%
+        );
+    }
+
+    body.masai-travels .mt-hero-cinematic__copy {
+        max-width: 100%;
+        margin-top: -1.5rem;
+        padding: 0 0 2.5rem;
+    }
+
+    body.masai-travels .mt-hero-cinematic .kdr-hero-split__trust {
+        justify-content: flex-start;
+    }
+}
+
+@media (min-width: 1400px) {
+    body.masai-travels .mt-hero-cinematic__media {
+        width: 50vw;
+    }
+}
+
+/* ── Brand logo readability ── */
+body.masai-travels .mt-brand-logo__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    text-decoration: none;
+}
+
+body.masai-travels .mt-brand-logo__img {
+    display: block;
+    max-height: 58px;
+    width: auto;
+    max-width: 180px;
+    height: auto;
+    object-fit: contain;
+}
+
+body.masai-travels .mt-brand-logo__link--header,
+body.masai-travels .mt-brand-logo__link--footer,
+body.masai-travels .mt-brand-logo__link--drawer {
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 3px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+body.masai-travels .mt-brand-logo__link--footer {
+    background: #fff;
+}
+
+body.masai-travels .mt-brand-logo__text {
+    font-family: var(--mt-display);
+    font-weight: 700;
+    color: var(--mt-gold);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.5rem 0;
+}
+
+/* ── Header: always readable menu ── */
+body.masai-travels.theme-dark .th-header,
+body.masai-travels.theme-dark .menu-area,
+body.masai-travels.theme-dark .sticky-wrapper {
+    background: rgba(10, 10, 10, 0.98) !important;
+}
+
+body.masai-travels.theme-dark .sticky-wrapper.sticky {
+    background: rgba(10, 10, 10, 0.98) !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.22) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.masai-travels.theme-dark .sticky-wrapper.sticky .main-menu a {
+    color: #f2f2f2 !important;
+}
+
+body.masai-travels.theme-light .th-header,
+body.masai-travels.theme-light .menu-area,
+body.masai-travels.theme-light .sticky-wrapper,
+body.masai-travels.theme-light .sticky-wrapper.sticky {
+    background: #fff !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+body.masai-travels.theme-light .main-menu a,
+body.masai-travels.theme-light .sticky-wrapper.sticky .main-menu a {
+    color: var(--mt-black) !important;
+}
+
+body.masai-travels.theme-light .main-menu a:hover,
+body.masai-travels.theme-light .main-menu a.active,
+body.masai-travels.theme-light .sticky-wrapper.sticky .main-menu a:hover,
+body.masai-travels.theme-light .sticky-wrapper.sticky .main-menu a.active {
+    color: var(--mt-gold-dark) !important;
+}
+
+body.masai-travels .th-menu-toggle {
+    color: var(--mt-gold) !important;
+}
+
+body.masai-travels.theme-light .th-menu-toggle {
+    color: var(--mt-black) !important;
+}
+
+/* ── Buttons: gold ↔ black hover (no blue) ── */
+body.masai-travels .th-btn:before,
+body.masai-travels .th-btn.style3:before {
+    background-color: var(--mt-black) !important;
+}
+
+body.masai-travels .th-btn.style3 {
+    background-color: var(--mt-gold) !important;
+    color: var(--mt-black) !important;
+    border: 1px solid var(--mt-gold) !important;
+}
+
+body.masai-travels .th-btn.style3:hover {
+    color: var(--mt-gold) !important;
+}
+
+body.masai-travels .th-btn:hover,
+body.masai-travels .th-btn.active {
+    color: var(--mt-gold) !important;
+}
+
+body.masai-travels .th-btn.btn-kdr-primary,
+body.masai-travels .footer-book-btn:not(.footer-book-btn--outline) {
+    background: var(--mt-gold) !important;
+    color: var(--mt-black) !important;
+    border: 1px solid var(--mt-gold) !important;
+}
+
+body.masai-travels .btn-kdr-outline,
+body.masai-travels .footer-book-btn.footer-book-btn--outline {
+    background: transparent !important;
+    color: #fff !important;
+    border: 1px solid var(--mt-gold) !important;
+    box-shadow: none !important;
+}
+
+body.masai-travels.theme-light .btn-kdr-outline,
+body.masai-travels.theme-light .footer-book-btn.footer-book-btn--outline {
+    color: var(--mt-black) !important;
+    border-color: var(--mt-black) !important;
+}
+
+body.masai-travels.theme-light .btn-kdr-outline:hover,
+body.masai-travels.theme-light .footer-book-btn.footer-book-btn--outline:hover {
+    background: var(--mt-black) !important;
+    color: var(--mt-gold) !important;
+    border-color: var(--mt-black) !important;
+}
+
+body.masai-travels a.text-primary:hover,
+body.masai-travels .footer-reviews-card__link:hover {
+    color: var(--mt-gold-light) !important;
+}
+
+body.masai-travels .scroll-top {
+    background: var(--mt-gold) !important;
+    color: var(--mt-black) !important;
+}
+
+body.masai-travels .scroll-top:hover {
+    background: var(--mt-black) !important;
+    color: var(--mt-gold) !important;
+    border: 1px solid var(--mt-gold);
+}
+
+/* ── Fleet listing page ── */
+body.masai-travels .mt-fleet-page {
+    background: var(--mt-black);
+}
+
+body.masai-travels .mt-page-hero.kdr-cars-hero,
+body.masai-travels .mt-fleet-hero.kdr-cars-hero {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 16px;
+    padding: 2rem 2.25rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+body.masai-travels .kdr-cars-hero__title {
+    font-family: var(--mt-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.65rem;
+}
+
+body.masai-travels .kdr-cars-hero__lead {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 1.05rem;
+    max-width: 44rem;
+    line-height: 1.6;
+}
+
+body.masai-travels.theme-light .mt-fleet-page {
+    background: var(--mt-cream, #f8f6f2);
+}
+
+body.masai-travels.theme-light .mt-page-hero.kdr-cars-hero,
+body.masai-travels.theme-light .mt-fleet-hero.kdr-cars-hero {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+body.masai-travels.theme-light .kdr-cars-hero__title {
+    color: var(--mt-black);
+}
+
+body.masai-travels.theme-light .kdr-cars-hero__lead {
+    color: rgba(0, 0, 0, 0.65);
+}
+
+body.masai-travels .mt-fleet-filters.kdr-cars-filters {
+    background: rgba(18, 18, 18, 0.95);
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    border-radius: 14px;
+    padding: 1.35rem 1.5rem;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+body.masai-travels .mt-fleet-filters .form-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--mt-gold);
+    margin-bottom: 0.35rem;
+}
+
+body.masai-travels .mt-fleet-filters .form-control,
+body.masai-travels .mt-fleet-filters .form-select {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-radius: 10px;
+    min-height: 44px;
+}
+
+body.masai-travels .mt-fleet-filters .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+body.masai-travels .mt-fleet-filters .form-control:focus,
+body.masai-travels .mt-fleet-filters .form-select:focus {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: var(--mt-gold);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+body.masai-travels .mt-fleet-filters .input-group-text {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--mt-gold);
+}
+
+body.masai-travels .mt-fleet-filters__more summary {
+    color: var(--mt-gold);
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+}
+
+body.masai-travels .mt-fleet-filters__more summary::-webkit-details-marker {
+    display: none;
+}
+
+body.masai-travels.theme-light .mt-fleet-filters.kdr-cars-filters {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.masai-travels.theme-light .mt-fleet-filters .form-control,
+body.masai-travels.theme-light .mt-fleet-filters .form-select,
+body.masai-travels.theme-light .mt-fleet-filters .input-group-text {
+    background: #f8f8f8;
+    border-color: rgba(0, 0, 0, 0.12);
+    color: var(--mt-black);
+}
+
+body.masai-travels .mt-fleet-results__head {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+}
+
+body.masai-travels .mt-fleet-results__count {
+    color: var(--mt-gold);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+body.masai-travels.theme-light .mt-fleet-results__head {
+    color: rgba(0, 0, 0, 0.55);
+}
+
+body.masai-travels .kdr-car-card {
+    background: rgba(22, 22, 22, 0.98);
+    border: 1px solid rgba(212, 175, 55, 0.14);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+body.masai-travels .kdr-car-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(212, 175, 55, 0.35);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+body.masai-travels .kdr-car-card__media {
+    height: 240px;
+    background: #111;
+}
+
+body.masai-travels .kdr-car-card__badge {
+    background: var(--mt-gold);
+    color: var(--mt-black);
+    font-size: 0.68rem;
+    font-weight: 700;
+    right: 12px;
+    left: auto;
+}
+
+body.masai-travels .kdr-car-card__badge--units {
+    left: 12px;
+    right: auto;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+body.masai-travels .kdr-car-card__body {
+    padding: 1.25rem 1.35rem 1.35rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+body.masai-travels .kdr-car-card__title a {
+    color: #fff;
+}
+
+body.masai-travels .kdr-car-card__title a:hover {
+    color: var(--mt-gold);
+}
+
+body.masai-travels .kdr-car-card__meta {
+    color: rgba(255, 255, 255, 0.65);
+    flex: 1;
+}
+
+body.masai-travels .kdr-car-card__meta i {
+    color: var(--mt-gold);
+}
+
+body.masai-travels .kdr-car-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 768px) {
+    body.masai-travels .kdr-car-card__footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+body.masai-travels .kdr-car-card__price {
+    color: var(--mt-gold);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+body.masai-travels .kdr-car-card__price span {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.masai-travels .kdr-car-card__price-negotiate {
+    color: var(--mt-gold-light, #e8c96a);
+}
+
+body.masai-travels.theme-light .kdr-car-card {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.masai-travels.theme-light .kdr-car-card__title a {
+    color: var(--mt-black);
+}
+
+body.masai-travels.theme-light .kdr-car-card__meta {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+body.masai-travels.theme-light .kdr-car-card__price span {
+    color: rgba(0, 0, 0, 0.45);
+}
+
+body.masai-travels .mt-fleet-empty {
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(212, 175, 55, 0.25);
+    border-radius: 14px;
+}
+
+body.masai-travels .mt-fleet-empty i {
+    color: var(--mt-gold);
+    opacity: 0.7;
+}
+
+body.masai-travels.theme-light .mt-fleet-empty {
+    color: rgba(0, 0, 0, 0.65);
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ── Services page ── */
+body.masai-travels .mt-services-page {
+    background: var(--mt-black);
+}
+
+body.masai-travels.theme-light .mt-services-page {
+    background: var(--mt-cream, #f8f6f2);
+}
+
+body.masai-travels .mt-service-card {
+    background: rgba(22, 22, 22, 0.98);
+    border: 1px solid rgba(212, 175, 55, 0.14);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+body.masai-travels .mt-service-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(212, 175, 55, 0.35);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+body.masai-travels .mt-service-card .kdr-service-card__media {
+    height: 200px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+}
+
+body.masai-travels .mt-service-card .kdr-service-card__icon-fallback {
+    color: var(--mt-gold);
+    font-size: 2.75rem;
+}
+
+body.masai-travels .mt-service-card .kdr-service-card__body {
+    padding: 1.35rem 1.4rem 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+body.masai-travels .mt-service-card__type {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mt-gold);
+}
+
+body.masai-travels .mt-service-card .kdr-service-card__title a {
+    color: #fff;
+    text-decoration: none;
+}
+
+body.masai-travels .mt-service-card .kdr-service-card__title a:hover {
+    color: var(--mt-gold);
+}
+
+body.masai-travels .kdr-service-card__excerpt {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    flex: 1;
+}
+
+body.masai-travels .mt-service-card .th-btn {
+    align-self: flex-start;
+}
+
+body.masai-travels.theme-light .mt-service-card {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.masai-travels.theme-light .mt-service-card .kdr-service-card__title a {
+    color: var(--mt-black);
+}
+
+body.masai-travels.theme-light .kdr-service-card__excerpt {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+body.masai-travels .mt-services-trust {
+    background: linear-gradient(180deg, #0d0d0d 0%, var(--mt-black) 100%);
+    border-top: 1px solid rgba(212, 175, 55, 0.12);
+}
+
+body.masai-travels .mt-services-trust__title {
+    font-family: var(--mt-display);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.65rem;
+}
+
+body.masai-travels .mt-services-trust__lead {
+    color: rgba(255, 255, 255, 0.62);
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+body.masai-travels.theme-light .mt-services-trust {
+    background: #fff;
+    border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+body.masai-travels.theme-light .mt-services-trust__title {
+    color: var(--mt-black);
+}
+
+body.masai-travels.theme-light .mt-services-trust__lead {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* ── Contact page ── */
+body.masai-travels .mt-contact-page {
+    background: var(--mt-black);
+}
+
+body.masai-travels.theme-light .mt-contact-page {
+    background: var(--mt-cream, #f8f6f2);
+}
+
+body.masai-travels .mt-contact-card {
+    background: rgba(22, 22, 22, 0.98);
+    border: 1px solid rgba(212, 175, 55, 0.14);
+    border-radius: 14px;
+    padding: 1.5rem 1.4rem;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+body.masai-travels .mt-contact-card:hover {
+    border-color: rgba(212, 175, 55, 0.35);
+    transform: translateY(-3px);
+}
+
+body.masai-travels .mt-contact-card__icon {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    color: var(--mt-gold);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+body.masai-travels .mt-contact-card__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.4rem;
+}
+
+body.masai-travels .mt-contact-card__text {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+body.masai-travels .mt-contact-card__text a {
+    color: var(--mt-gold-light);
+    text-decoration: none;
+}
+
+body.masai-travels .mt-contact-card__text a:hover {
+    color: var(--mt-gold);
+    text-decoration: underline;
+}
+
+body.masai-travels.theme-light .mt-contact-card {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.masai-travels.theme-light .mt-contact-card__title {
+    color: var(--mt-black);
+}
+
+body.masai-travels.theme-light .mt-contact-card__text {
+    color: rgba(0, 0, 0, 0.62);
+}
+
+body.masai-travels.theme-light .mt-contact-card__text a {
+    color: var(--mt-gold-dark);
+}
+
+body.masai-travels .mt-contact-form {
+    background: rgba(18, 18, 18, 0.95);
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    border-radius: 14px;
+    padding: 1.75rem 1.5rem;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+}
+
+body.masai-travels .mt-contact-form__title {
+    font-family: var(--mt-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.35rem;
+}
+
+body.masai-travels .mt-contact-form__lead {
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.92rem;
+    margin-bottom: 1.35rem;
+}
+
+body.masai-travels .mt-contact-form .form-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--mt-gold);
+}
+
+body.masai-travels .mt-contact-form .form-control,
+body.masai-travels .mt-contact-form .form-select {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-radius: 10px;
+    min-height: 44px;
+}
+
+body.masai-travels .mt-contact-form .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.38);
+}
+
+body.masai-travels .mt-contact-form .form-control:focus,
+body.masai-travels .mt-contact-form .form-select:focus {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: var(--mt-gold);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+body.masai-travels .mt-contact-notice {
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+}
+
+body.masai-travels .mt-contact-notice i {
+    color: var(--mt-gold);
+}
+
+body.masai-travels.theme-light .mt-contact-form {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.masai-travels.theme-light .mt-contact-form__title {
+    color: var(--mt-black);
+}
+
+body.masai-travels.theme-light .mt-contact-form__lead {
+    color: rgba(0, 0, 0, 0.58);
+}
+
+body.masai-travels.theme-light .mt-contact-form .form-control,
+body.masai-travels.theme-light .mt-contact-form .form-select {
+    background: #f8f8f8;
+    border-color: rgba(0, 0, 0, 0.12);
+    color: var(--mt-black);
+}
+
+body.masai-travels.theme-light .mt-contact-notice {
+    background: rgba(212, 175, 55, 0.1);
+    color: rgba(0, 0, 0, 0.7);
+}
+
+/* Legacy contact grids — gold instead of template cyan if still used */
+body.masai-travels .about-contact-grid {
+    border-color: rgba(212, 175, 55, 0.18);
+    background: rgba(22, 22, 22, 0.95);
+}
+
+body.masai-travels .about-contact-grid .about-contact-icon {
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    color: var(--mt-gold);
+}
+
+body.masai-travels .about-contact-grid:hover .about-contact-icon {
+    background: var(--mt-gold);
+    color: var(--mt-black);
+}
+
+body.masai-travels .about-contact-grid .box-title {
+    color: #fff;
+}
+
+body.masai-travels .about-contact-grid .about-contact-details-text,
+body.masai-travels .about-contact-grid .about-contact-details-text a:not(:hover) {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+body.masai-travels .about-contact-grid .about-contact-details-text a:hover {
+    color: var(--mt-gold);
+}
+
+body.masai-travels.theme-light .about-contact-grid {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.masai-travels.theme-light .about-contact-grid .box-title {
+    color: var(--mt-black);
+}
+
+body.masai-travels.theme-light .about-contact-grid .about-contact-details-text,
+body.masai-travels.theme-light .about-contact-grid .about-contact-details-text a:not(:hover) {
+    color: rgba(0, 0, 0, 0.65);
+}
+
+body.masai-travels .bg-smoke {
+    background: var(--mt-black) !important;
+}
+
+body.masai-travels.theme-light .bg-smoke {
+    background: var(--mt-cream, #f8f6f2) !important;
+}
+
+body.masai-travels.theme-dark .sec-title {
+    color: #fff;
+    font-family: var(--mt-display);
+}
+
+body.masai-travels.theme-dark .sec-text {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+body.masai-travels.theme-light .sec-title {
+    color: var(--mt-black);
+    font-family: var(--mt-display);
+}
+
