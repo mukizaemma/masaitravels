@@ -221,7 +221,6 @@
                     <li><a href="{{ route('services.index') }}">Services</a></li>
                     <li><a href="{{ route('about') }}">About</a></li>
                     <li><a href="{{ route('blogs') }}">Updates</a></li>
-                    <li><a href="{{ route('faq') }}">FAQ</a></li>
                     <li><a href="{{ route('contact') }}">Contact</a></li>
                     <li><a href="{{ route('listYourProperty') }}">List your car</a></li>
 
@@ -249,7 +248,6 @@
                                     <li><a href="{{ route('showCars') }}" class="{{ request()->routeIs('showCars', 'carDetails') ? 'active' : '' }}">Our Fleet</a></li>
                                     <li><a href="{{ route('services.index') }}" class="{{ request()->routeIs('services.index', 'services.show') ? 'active' : '' }}">Services</a></li>
                                     <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About</a></li>
-                                    <li><a href="{{ route('faq') }}">FAQ</a></li>
                                     <li><a href="{{ route('blogs') }}">Updates</a></li>
                                     <li><a href="{{ route('contact') }}">Contact</a></li>
                                 </ul>

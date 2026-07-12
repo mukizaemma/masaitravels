@@ -2302,54 +2302,82 @@ body.masai-travels .kdr-car-detail__content {
     }
 }
 
-/* ── Page header banners (admin-managed) ── */
+/* ── Page header banners (admin-managed, full-screen) ── */
 body.masai-travels .mt-page-banner {
     position: relative;
     overflow: hidden;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0;
 }
 
 body.masai-travels .mt-page-banner--plain {
     padding: 1.25rem 0 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Cancel parent section top padding so the image can fill the viewport */
+body.masai-travels section:has(> .container-fluid > .mt-page-banner--has-image),
+body.masai-travels section:has(> .mt-page-banner--has-image) {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+body.masai-travels section:has(> .container-fluid > .mt-page-banner--has-image) > .container-fluid:first-child {
+    margin-bottom: 0 !important;
 }
 
 body.masai-travels .mt-page-banner--has-image {
-    min-height: clamp(200px, 32vh, 320px);
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: flex-end;
-    padding: 0 0 2rem;
+    padding: 0 0 clamp(2.5rem, 6vh, 4rem);
+    isolation: isolate;
+    background: var(--mt-black);
 }
 
 body.masai-travels .mt-page-banner__media {
     position: absolute;
-    inset: 0;
+    left: 0;
+    right: 0;
+    top: -12%;
+    height: 124%;
+    z-index: 0;
     background-image: var(--mt-banner-image);
     background-size: cover;
     background-position: center;
-    transform: scale(1.02);
+    background-repeat: no-repeat;
+    will-change: transform;
+    transform: translate3d(0, 0, 0) scale(1.12);
 }
 
 body.masai-travels .mt-page-banner__veil {
     position: absolute;
     inset: 0;
+    z-index: 1;
     background: linear-gradient(
-        100deg,
-        rgba(10, 10, 10, 0.88) 0%,
-        rgba(10, 10, 10, 0.62) 45%,
-        rgba(10, 10, 10, 0.35) 100%
+        180deg,
+        rgba(10, 10, 10, 0.78) 0%,
+        rgba(10, 10, 10, 0.42) 18%,
+        rgba(10, 10, 10, 0.12) 48%,
+        rgba(10, 10, 10, 0.08) 72%,
+        rgba(10, 10, 10, 0.28) 100%
     );
 }
 
 body.masai-travels .mt-page-banner__inner {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     width: 100%;
 }
 
 body.masai-travels .mt-page-banner__eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--mt-gold);
     margin: 0;
@@ -2366,7 +2394,11 @@ body.masai-travels .mt-page-banner__title {
 
 body.masai-travels .mt-page-banner--has-image .mt-page-banner__title {
     color: #fff;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+    font-size: clamp(2.35rem, 6vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
 }
 
 body.masai-travels .mt-page-banner__caption {
@@ -2377,7 +2409,14 @@ body.masai-travels .mt-page-banner__caption {
 }
 
 body.masai-travels .mt-page-banner--has-image .mt-page-banner__caption {
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(255, 255, 255, 0.86);
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    max-width: 36rem;
+}
+
+body.masai-travels .mt-page-banner--has-image + *,
+body.masai-travels .container-fluid:has(> .mt-page-banner--has-image) + .container {
+    padding-top: clamp(2rem, 5vh, 3.5rem);
 }
 
 body.masai-travels.theme-dark .mt-page-banner--plain .mt-page-banner__title {
@@ -2386,4 +2425,135 @@ body.masai-travels.theme-dark .mt-page-banner--plain .mt-page-banner__title {
 
 body.masai-travels.theme-light .mt-page-banner--plain .mt-page-banner__title {
     color: var(--mt-black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.masai-travels .mt-page-banner__media {
+        transform: none !important;
+        top: 0;
+        height: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.masai-travels .mt-page-banner--has-image {
+        min-height: 100svh;
+        align-items: flex-end;
+        padding-bottom: 2rem;
+    }
+
+    body.masai-travels .mt-page-banner__actions {
+        text-align: left !important;
+    }
+}
+
+/* ── Homepage book CTA — full-bleed parallax ── */
+body.masai-travels .mt-book-parallax {
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    min-height: clamp(380px, 58vh, 560px);
+    padding: clamp(3.5rem, 9vh, 5.5rem) 0;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    background: var(--mt-black);
+}
+
+body.masai-travels .mt-book-parallax__bg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -20%;
+    height: 140%;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    will-change: transform;
+    transform: translate3d(0, 0, 0) scale(1.18);
+}
+
+body.masai-travels .mt-book-parallax__veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        105deg,
+        rgba(8, 8, 8, 0.88) 0%,
+        rgba(8, 8, 8, 0.72) 42%,
+        rgba(8, 8, 8, 0.45) 100%
+    );
+}
+
+body.masai-travels .mt-book-parallax__content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+body.masai-travels .mt-book-parallax__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--mt-gold);
+    margin: 0 0 0.85rem;
+}
+
+body.masai-travels .mt-book-parallax__title {
+    font-family: var(--mt-display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 6.5vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 1rem;
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.4);
+}
+
+body.masai-travels .mt-book-parallax__caption {
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 32rem;
+    margin: 0 0 1.75rem;
+}
+
+body.masai-travels .mt-book-parallax__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.35rem;
+}
+
+body.masai-travels .mt-book-parallax__btn {
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 8px 28px rgba(212, 175, 55, 0.28);
+}
+
+body.masai-travels .mt-book-parallax__aside {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+body.masai-travels .mt-book-parallax__aside a {
+    color: var(--mt-gold-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body.masai-travels .mt-book-parallax__aside a:hover {
+    color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.masai-travels .mt-book-parallax__bg {
+        transform: none !important;
+        top: 0;
+        height: 100%;
+    }
 }

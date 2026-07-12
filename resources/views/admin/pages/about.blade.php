@@ -163,6 +163,18 @@
                                         </div>
 
                                         <div class="mb-4">
+                                            <label class="form-label fw-bold">Book your car — parallax background</label>
+                                            @if($setting && $setting->book_cta_background_image)
+                                                <div class="mb-2">
+                                                    <img src="{{ asset('storage/images/site/' . $setting->book_cta_background_image) }}" alt="Book CTA background" width="280" class="rounded shadow-sm">
+                                                </div>
+                                            @endif
+                                            @include('partials.upload-image-hint')
+                                            <input type="file" name="book_cta_background_image" class="form-control" accept="image/*">
+                                            <small class="text-muted">Full-width parallax band on the homepage (“Book your car”). Falls back to Home Background if empty.</small>
+                                        </div>
+
+                                        <div class="mb-4">
                                             <label class="form-label fw-bold">Contact Us Middle Image</label>
                                             @if($setting && $setting->contact_us_middle_image)
                                                 <div class="mb-2">

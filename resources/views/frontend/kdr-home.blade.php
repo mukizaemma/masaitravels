@@ -65,29 +65,10 @@
 
 @include('frontend.partials.mt-home-trust', ['setting' => $setting ?? null])
 
-<section class="py-5" id="book-now">
-    <div class="container">
-        <div class="mt-book-cta">
-            <div class="row align-items-center g-4">
-                <div class="col-lg-8">
-                    <p class="mt-book-cta__eyebrow mb-2">Ready to go?</p>
-                    <h2 class="h3 mb-2 text-white">Book your car in a few steps</h2>
-                    <p class="mb-0 opacity-75">Choose a vehicle, select self-drive or with driver, pick your dates, and submit. We’ll email you a confirmation and verify that the fleet is available for your trip.</p>
-                </div>
-                <div class="col-lg-4 text-lg-end d-flex flex-column flex-sm-row flex-lg-column gap-2 align-items-lg-end">
-                    <a href="{{ route('showCars') }}" class="th-btn btn-kdr-primary">Browse &amp; book</a>
-                    @if($wa)
-                    <a href="{{ $wa }}" target="_blank" rel="noopener" class="th-btn btn-kdr-outline">WhatsApp us</a>
-                    @endif
-                </div>
-            </div>
-            <p class="mt-book-cta__aside mb-0 mt-3">
-                Own a similar vehicle?
-                <a href="{{ route('listYourCar') }}">List your car with us</a>
-            </p>
-        </div>
-    </div>
-</section>
+@include('frontend.partials.mt-book-parallax', [
+    'setting' => $setting ?? null,
+    'whatsappUrl' => $wa,
+])
 
 @if($wa)
 <a href="{{ $wa }}" target="_blank" class="kdr-whatsapp-float" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>

@@ -26,6 +26,7 @@ class Setting extends Model
         'home_header_image',
         'home_background_image',
         'why_trust_background_image',
+        'book_cta_background_image',
         'contact_us_middle_image',
         'map_embed',
         'google_business_url',

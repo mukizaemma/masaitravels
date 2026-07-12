@@ -1,5 +1,5 @@
 {{--
-  Page banner with optional background image.
+  Page banner with optional full-screen background image.
   Usage:
   @include('frontend.partials.mt-page-banner', [
       'pageKey' => 'fleet',
@@ -16,6 +16,9 @@
         'title' => $fallbackTitle ?? null,
         'caption' => $fallbackCaption ?? null,
     ]);
+    if (empty($header['image_url']) && ! empty($fallbackImageUrl)) {
+        $header['image_url'] = $fallbackImageUrl;
+    }
     $hasImage = filled($header['image_url']);
     $actionsHtml = $actionsHtml ?? null;
 @endphp
@@ -24,7 +27,7 @@
          @if($hasImage) style="--mt-banner-image: url('{{ $header['image_url'] }}');" @endif
          aria-label="{{ $header['title'] ?? 'Page header' }}">
     @if($hasImage)
-    <div class="mt-page-banner__media" aria-hidden="true"></div>
+    <div class="mt-page-banner__media" data-parallax-bg aria-hidden="true"></div>
     <div class="mt-page-banner__veil" aria-hidden="true"></div>
     @endif
     <div class="container mt-page-banner__inner">
@@ -52,3 +55,47 @@
         </div>
     </div>
 </section>
+
+@once
+@push('scripts')
+<script>
+(function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var banners = document.querySelectorAll('.mt-page-banner--has-image');
+    if (!banners.length) return;
+
+    var items = [];
+    banners.forEach(function (section) {
+        var bg = section.querySelector('[data-parallax-bg]');
+        if (bg) items.push({ section: section, bg: bg });
+    });
+    if (!items.length) return;
+
+    var ticking = false;
+    function update() {
+        var vh = window.innerHeight || 1;
+        items.forEach(function (item) {
+            var box = item.section.getBoundingClientRect();
+            if (box.bottom < 0 || box.top > vh) {
+                item.bg.style.transform = 'translate3d(0, 0, 0) scale(1.12)';
+                return;
+            }
+            var progress = (vh - box.top) / (vh + box.height);
+            var offset = (progress - 0.5) * 120;
+            item.bg.style.transform = 'translate3d(0, ' + offset.toFixed(2) + 'px, 0) scale(1.12)';
+        });
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            window.requestAnimationFrame(update);
+            ticking = true;
+        }
+    }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+})();
+</script>
+@endpush
+@endonce

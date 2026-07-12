@@ -253,6 +253,13 @@ class SettingsController extends Controller
                         $data->why_trust_background_image = '/' . storeOptimizedImage($request->file('why_trust_background_image'), rtrim($dir, '/'));
         }
 
+        if ($request->hasFile('book_cta_background_image') && $request->file('book_cta_background_image')->isValid()) {
+            if ($data->book_cta_background_image && \Illuminate\Support\Facades\Storage::exists($dir . $data->book_cta_background_image)) {
+                \Illuminate\Support\Facades\Storage::delete($dir . $data->book_cta_background_image);
+            }
+            $data->book_cta_background_image = '/' . storeOptimizedImage($request->file('book_cta_background_image'), rtrim($dir, '/'));
+        }
+
         if ($request->hasFile('contact_us_middle_image') && $request->file('contact_us_middle_image')->isValid()) {
             if ($data->contact_us_middle_image && \Illuminate\Support\Facades\Storage::exists($dir . $data->contact_us_middle_image)) {
                 \Illuminate\Support\Facades\Storage::delete($dir . $data->contact_us_middle_image);

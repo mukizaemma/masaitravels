@@ -12,21 +12,12 @@
 
 @php
     $about = $about ?? null;
-    $pageHeader = \App\Models\PageHeader::resolve('about', [
-        'eyebrow' => 'About us',
-        'title' => optional($about)->title ?? 'About Masai Business Travels',
-        'caption' => optional($about)->subTitle ?? "Rwanda's trusted car rental partner in Kigali.",
-    ]);
-    $headerImage = $pageHeader['image_url']
-        ?: ((optional($setting)->home_header_image ?? null)
-            ? asset('storage/images/site/' . ltrim(optional($setting)->home_header_image, '/'))
-            : ($about && $about->image1 ? asset('storage/images/about/' . $about->image1) : null));
     $storyImage = ($about && $about->image2)
         ? asset('storage/images/about/' . $about->image2)
         : null;
-    $title = $pageHeader['title'] ?? (optional($about)->title ?? 'About Masai Business Travels');
-    $tagline = $pageHeader['caption'] ?? (optional($about)->subTitle ?? "Rwanda's trusted car rental partner in Kigali.");
-    $eyebrow = $pageHeader['eyebrow'] ?? 'About us';
+    $aboutFallbackImage = (optional($setting)->home_header_image ?? null)
+        ? asset('storage/images/site/' . ltrim(optional($setting)->home_header_image, '/'))
+        : (($about && $about->image1) ? asset('storage/images/about/' . $about->image1) : null);
     $ctaFleet = optional($about)->cta_book_url ?? route('showCars');
     $ctaContact = optional($about)->cta_contact_url ?? route('contact');
     $wa = (optional($setting)->whatsapp_enabled ?? true) && (optional($setting)->whatsapp ?? optional($setting)->phone)
@@ -34,19 +25,16 @@
         : null;
 @endphp
 
-<section class="kdr-about-hero" aria-label="About us">
-    @if($headerImage)
-    <div class="kdr-about-hero__bg" style="background-image: url('{{ $headerImage }}');" aria-hidden="true"></div>
-    @else
-    <div class="kdr-about-hero__bg kdr-about-hero__bg--fallback" aria-hidden="true"></div>
-    @endif
-    <div class="kdr-about-hero__overlay" aria-hidden="true"></div>
-    <div class="container kdr-about-hero__content">
-        <span class="kdr-about-hero__eyebrow">{{ $eyebrow }}</span>
-        <h1 class="kdr-about-hero__title">{{ $title }}</h1>
-        <p class="kdr-about-hero__lead">{{ $tagline }}</p>
-    </div>
-</section>
+<div class="container-fluid px-0">
+    @include('frontend.partials.mt-page-banner', [
+        'pageKey' => 'about',
+        'fallbackEyebrow' => 'About us',
+        'fallbackTitle' => optional($about)->title ?? 'About Masai Business Travels',
+        'fallbackCaption' => optional($about)->subTitle ?? "Rwanda's trusted car rental partner in Kigali.",
+        'fallbackImageUrl' => $aboutFallbackImage,
+        'actionsHtml' => '<a href="' . e($ctaFleet) . '" class="th-btn btn-kdr-primary">Browse our fleet</a>',
+    ])
+</div>
 
 <div class="kdr-about-page">
     @if($about && $about->welcomeMessage)
