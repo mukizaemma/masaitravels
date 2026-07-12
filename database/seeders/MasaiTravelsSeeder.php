@@ -95,7 +95,7 @@ class MasaiTravelsSeeder extends Seeder
                 'headline' => 'Arrive in style. Leave the rest to us.',
                 'hook' => 'Premium Kia Sorento SUVs and executive vehicles — self-drive or with a professional driver.',
                 'hook_highlight' => 'Masai Business Travels',
-                'section_eyebrow' => 'Why Masai',
+                'section_eyebrow' => null,
                 'section_title' => 'Black-label comfort for every journey',
                 'section_lead' => 'Clear daily rates on the website. Long-term hire? We negotiate a fair deal.',
                 'cta_primary_label' => 'Browse our fleet',

@@ -59,15 +59,15 @@
                         <label class="form-label">Secondary URL</label>
                         <input type="text" name="cta_secondary_url" class="form-control" value="{{ old('cta_secondary_url', $intro->cta_secondary_url) }}" placeholder="/contact">
                     </div>
-                    <div class="col-12"><hr class="my-1"><h6 class="text-muted mb-2">Value band (below hero)</h6></div>
-  
+                    <div class="col-12"><hr class="my-1"><h6 class="text-muted mb-2">Value band (below hero) — heading + subheading only</h6></div>
                     <div class="col-md-8">
-                        <label class="form-label">Band headline</label>
-                        <input type="text" name="section_title" class="form-control" value="{{ old('section_title', $intro->section_title) }}" placeholder="Rent with confidence. Drive Rwanda your way.">
+                        <label class="form-label">Heading</label>
+                        <input type="text" name="section_title" class="form-control" value="{{ old('section_title', $intro->section_title) }}" placeholder="Black-label comfort for every journey" maxlength="200">
                     </div>
                     <div class="col-12">
-                        <label class="form-label">Band lead line</label>
-                        <textarea name="section_lead" class="form-control" rows="2" placeholder="One sentence on your edge in the market.">{{ old('section_lead', $intro->section_lead) }}</textarea>
+                        <label class="form-label">Subheading</label>
+                        <textarea name="section_lead" class="form-control" rows="2" maxlength="600" placeholder="Clear daily rates on the website. Long-term hire? We negotiate a fair deal.">{{ old('section_lead', $intro->section_lead) }}</textarea>
+                        <small class="text-muted">Shown under the heading. Keep to one short sentence.</small>
                     </div>
                     <div class="col-md-6">
                         <div class="form-check mt-2">

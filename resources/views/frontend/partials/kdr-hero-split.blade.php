@@ -51,7 +51,6 @@
 
     <div class="container mt-hero-cinematic__inner">
         <div class="mt-hero-cinematic__copy kdr-hero-split__copy">
-            <span class="kdr-hero-split__eyebrow">{{ $eyebrow }}</span>
             <h1 class="kdr-hero-split__title">{!! $headlineHtml !!}</h1>
 
             <div class="kdr-hero-split__actions">

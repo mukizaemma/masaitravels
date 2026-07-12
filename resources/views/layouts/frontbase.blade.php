@@ -285,6 +285,13 @@
         @include('frontend.partials.kdr-home-latest-articles', ['latestArticles' => $latestArticles])
     @endif
 
+    @include('frontend.partials.mt-book-parallax', [
+        'setting' => $setting ?? null,
+        'whatsappUrl' => (optional($setting)->whatsapp_enabled ?? true) && (optional($setting)->whatsapp ?? optional($setting)->phone)
+            ? 'https://wa.me/' . preg_replace('/\D+/', '', optional($setting)->whatsapp ?? optional($setting)->phone)
+            : null,
+    ])
+
     @include('layouts.includes.site-footer')
 
     @stack('modals')

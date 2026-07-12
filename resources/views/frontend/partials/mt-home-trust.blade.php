@@ -11,8 +11,8 @@
 <section class="mt-home-trust py-5" aria-labelledby="mt-home-trust-title">
     <div class="container">
         <div class="text-center mb-4">
-            <p class="mt-section-head__eyebrow">Why {{ $company }}</p>
             <h2 id="mt-home-trust-title" class="kdr-section-title mb-2">Built for comfort &amp; confidence</h2>
+            <p class="text-muted mb-0">Premium fleet, clear rates, and fast support in Kigali.</p>
         </div>
         <div class="row g-3 g-lg-4">
             @foreach($items as $item)

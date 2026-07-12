@@ -13,7 +13,6 @@
 <section class="mt-services-trust py-5" aria-labelledby="mt-services-trust-title">
     <div class="container">
         <div class="text-center mb-4 mb-lg-5">
-            <p class="mt-section-head__eyebrow">Why choose us</p>
             <h2 id="mt-services-trust-title" class="mt-services-trust__title">Why clients trust {{ $company }}</h2>
             <p class="mt-services-trust__lead mb-0">Rwanda's premium rental partner — reliable vehicles, clear terms, and personal support.</p>
         </div>

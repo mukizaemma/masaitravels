@@ -6,9 +6,8 @@
     <div class="container">
         <div class="kdr-home-articles__head">
             <div>
-                <p class="kdr-home-articles__eyebrow">Updates &amp; tips</p>
-                <h2 id="kdr-home-articles-heading" class="kdr-home-articles__title">Latest from Kigali Drive</h2>
-                <p class="kdr-home-articles__lead">News, travel tips, and rental updates from our team.</p>
+                <h2 id="kdr-home-articles-heading" class="kdr-home-articles__title">Latest from our team</h2>
+                <p class="kdr-home-articles__lead">News, travel tips, and rental updates.</p>
             </div>
             <a href="{{ route('blogs') }}" class="th-btn btn-kdr-primary kdr-home-articles__more">View all articles</a>
         </div>

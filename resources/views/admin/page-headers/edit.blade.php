@@ -35,21 +35,18 @@
                 <div class="row g-4">
                     <div class="col-lg-7">
                         <div class="mb-3">
-                            <label class="form-label">Eyebrow (small label)</label>
-                            <input type="text" name="eyebrow" class="form-control" value="{{ old('eyebrow', $header->eyebrow) }}"
-                                   placeholder="{{ $meta['eyebrow'] ?? '' }}">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Title</label>
+                            <label class="form-label">Heading</label>
                             <input type="text" name="title" class="form-control" value="{{ old('title', $header->title) }}"
                                    placeholder="{{ $meta['title'] ?? '' }}">
                             <small class="text-muted">Leave blank to use the page’s built-in title.</small>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Caption</label>
-                            <textarea name="caption" class="form-control" rows="3"
+                            <label class="form-label">Subheading</label>
+                            <textarea name="caption" class="form-control" rows="2"
                                       placeholder="{{ $meta['caption'] ?? '' }}">{{ old('caption', $header->caption) }}</textarea>
+                            <small class="text-muted">One short line under the heading.</small>
                         </div>
+                        <input type="hidden" name="eyebrow" value="">
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
                                 <label class="form-label">CTA button label</label>

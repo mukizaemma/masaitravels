@@ -33,9 +33,6 @@
     <div class="container mt-page-banner__inner">
         <div class="row align-items-end g-3 g-lg-4">
             <div class="{{ $actionsHtml || ($header['cta_label'] && $header['cta_url']) ? 'col-lg-8' : 'col-12' }}">
-                @if($header['eyebrow'])
-                <p class="mt-page-banner__eyebrow mb-2">{{ $header['eyebrow'] }}</p>
-                @endif
                 @if($header['title'])
                 <h1 class="mt-page-banner__title">{{ $header['title'] }}</h1>
                 @endif

@@ -1,5 +1,5 @@
 {{--
-  Full-bleed homepage book CTA with parallax background.
+  Full-screen homepage book CTA with parallax background.
 --}}
 @php
     $bookBgFile = optional($setting)->book_cta_background_image
@@ -19,21 +19,21 @@
          data-parallax-bg
          aria-hidden="true"></div>
     <div class="mt-book-parallax__veil" aria-hidden="true"></div>
+    <div class="mt-book-parallax__scrim" aria-hidden="true"></div>
 
     <div class="container mt-book-parallax__content">
-        <p class="mt-book-parallax__eyebrow">Ready to go?</p>
         <h2 id="mt-book-parallax-title" class="mt-book-parallax__title">Book your car</h2>
         <p class="mt-book-parallax__caption">Self-drive or with a professional driver — clear daily rates across Rwanda.</p>
         <div class="mt-book-parallax__actions">
             <a href="{{ route('showCars') }}" class="th-btn btn-kdr-primary mt-book-parallax__btn">Book your car</a>
             @if($wa)
-            <a href="{{ $wa }}" target="_blank" rel="noopener" class="th-btn btn-kdr-outline">WhatsApp us</a>
+            <a href="{{ $wa }}" target="_blank" rel="noopener" class="th-btn btn-kdr-outline mt-book-parallax__btn-ghost">WhatsApp us</a>
             @endif
+            <p class="mt-book-parallax__aside mb-0">
+                Own a similar vehicle?
+                <a href="{{ route('listYourCar') }}">List your car with us</a>
+            </p>
         </div>
-        <p class="mt-book-parallax__aside mb-0">
-            Own a similar vehicle?
-            <a href="{{ route('listYourCar') }}">List your car with us</a>
-        </p>
     </div>
 </section>
 
@@ -49,13 +49,13 @@
         var box = section.getBoundingClientRect();
         var vh = window.innerHeight || 1;
         if (box.bottom < 0 || box.top > vh) {
-            bg.style.transform = 'translate3d(0, 0, 0) scale(1.18)';
+            bg.style.transform = 'translate3d(0, 0, 0) scale(1.15)';
             ticking = false;
             return;
         }
         var progress = (vh - box.top) / (vh + box.height);
-        var offset = (progress - 0.5) * 160;
-        bg.style.transform = 'translate3d(0, ' + offset.toFixed(2) + 'px, 0) scale(1.18)';
+        var offset = (progress - 0.5) * 140;
+        bg.style.transform = 'translate3d(0, ' + offset.toFixed(2) + 'px, 0) scale(1.15)';
         ticking = false;
     }
 

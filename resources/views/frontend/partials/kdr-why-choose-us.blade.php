@@ -26,9 +26,8 @@
 
     <div class="container kdr-why-section__content">
         <div class="text-center mb-5">
-            <p class="kdr-why-section__eyebrow">Why choose us</p>
             <h2 id="kdr-why-heading" class="kdr-why-section__title">Why clients trust {{ $company }}</h2>
-            <p class="kdr-why-section__lead">Rwanda's premium rental partner — reliable vehicles, clear terms, and personal support when you need it.</p>
+            <p class="kdr-why-section__lead">Rwanda's premium rental partner — reliable vehicles, clear terms, and personal support.</p>
         </div>
         <div class="row g-3 g-lg-4">
             @foreach($whyItems as $item)

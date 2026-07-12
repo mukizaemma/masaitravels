@@ -31,9 +31,8 @@
     <div class="container">
         <div class="mt-section-head">
             <div>
-                <p class="mt-section-head__eyebrow">Our fleet</p>
                 <h2 class="kdr-section-title mb-2">Choose your ride</h2>
-                <p class="text-muted mb-0">Pick a package, choose dates, and submit your booking — we’ll confirm availability by email.</p>
+                <p class="text-muted mb-0">Pick a package, choose dates, and submit — we’ll confirm by email.</p>
             </div>
             <a href="{{ route('showCars') }}" class="th-btn btn-kdr-primary btn-sm d-none d-md-inline-flex">View all</a>
         </div>
@@ -64,11 +63,6 @@
 </section>
 
 @include('frontend.partials.mt-home-trust', ['setting' => $setting ?? null])
-
-@include('frontend.partials.mt-book-parallax', [
-    'setting' => $setting ?? null,
-    'whatsappUrl' => $wa,
-])
 
 @if($wa)
 <a href="{{ $wa }}" target="_blank" class="kdr-whatsapp-float" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>

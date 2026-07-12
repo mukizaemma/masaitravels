@@ -3,18 +3,18 @@
     $pillars = ($hireScenarios ?? collect())->filter(fn ($s) => $s->is_active ?? true);
     $showSection = $intro && ($intro->is_active ?? true) && ($intro->show_on_hero ?? true) && $pillars->isNotEmpty();
 
-    $sectionEyebrow = $intro->section_eyebrow ?? 'What we offer';
-    $sectionTitle = $intro->section_title ?? 'Comfort for every journey';
-    $sectionLead = $intro->section_lead ?? '';
+    $sectionTitle = filled($intro->section_title ?? null)
+        ? $intro->section_title
+        : 'Black-label comfort for every journey';
+    $sectionLead = filled($intro->section_lead ?? null)
+        ? $intro->section_lead
+        : 'Clear daily rates on the website. Long-term hire? We negotiate a fair deal.';
 @endphp
 
 @if($showSection)
 <section class="kdr-marketing-band mt-services-band" aria-labelledby="kdrMarketingBandTitle">
     <div class="container">
         <div class="kdr-marketing-band__intro">
-            @if($sectionEyebrow)
-            <p class="kdr-marketing-band__eyebrow">{{ $sectionEyebrow }}</p>
-            @endif
             <h2 id="kdrMarketingBandTitle" class="kdr-marketing-band__title">{{ $sectionTitle }}</h2>
             @if($sectionLead)
             <p class="kdr-marketing-band__lead">{{ $sectionLead }}</p>
