@@ -221,9 +221,10 @@
 
                             <div class="row mb-3">
                                 <div class="col-lg-12">
+                                    @include('partials.upload-image-hint')
                                     <label class="form-label">Cover Image <span class="text-danger">*</span></label>
-                                    <input type="file" name="cover_image" class="form-control" accept="image/*" required>
-                                    <small class="text-muted">This will be the main image displayed for the car</small>
+                                    <input type="file" name="cover_image" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                                    <small class="text-muted">Main image for this vehicle. Max stored size 700 KB.</small>
                                     @error('cover_image')
                                         <div class="text-danger small mt-1">{{ $message }}</div>
                                     @enderror
@@ -233,8 +234,8 @@
                             <div class="row mb-3">
                                 <div class="col-lg-12">
                                     <label class="form-label">Additional Car Images</label>
-                                    <input type="file" name="car_images[]" class="form-control" accept="image/*" multiple>
-                                    <small class="text-muted">You can upload multiple images to show different angles</small>
+                                    <input type="file" name="car_images[]" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+                                    <small class="text-muted">Multiple angles welcome — each file auto-resized if over 700 KB.</small>
                                     @error('car_images.*')
                                         <div class="text-danger small mt-1">{{ $message }}</div>
                                     @enderror

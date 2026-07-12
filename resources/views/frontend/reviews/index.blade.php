@@ -4,23 +4,18 @@
 
 @section('content')
 <section class="kdr-google-reviews-page py-4 py-lg-5">
+    <div class="container-fluid px-0">
+        @include('frontend.partials.mt-page-banner', [
+            'pageKey' => 'reviews',
+            'fallbackEyebrow' => 'Google Reviews',
+            'fallbackTitle' => 'What our customers say',
+            'fallbackCaption' => 'Real reviews from our Google Business Profile — trusted feedback from clients who rented with us.',
+            'actionsHtml' => !empty($googleData['write_review_url'])
+                ? '<a href="' . e($googleData['write_review_url']) . '" target="_blank" rel="noopener noreferrer" class="th-btn btn-kdr-primary"><i class="fab fa-google me-2"></i>Write a review on Google</a>'
+                : null,
+        ])
+    </div>
     <div class="container">
-        <div class="kdr-cars-hero mb-4 mb-lg-5">
-            <div class="row align-items-center g-4">
-                <div class="col-lg-8">
-                    <span class="kdr-cars-hero__eyebrow"><i class="fab fa-google me-2"></i>Google Reviews</span>
-                    <h1 class="kdr-cars-hero__title">What our customers say</h1>
-                    <p class="kdr-cars-hero__lead mb-0">Real reviews from our Google Business Profile — trusted feedback from clients who rented or bought vehicles through us in Kigali.</p>
-                </div>
-                @if($googleData['write_review_url'] ?? null)
-                <div class="col-lg-4 text-lg-end">
-                    <a href="{{ $googleData['write_review_url'] }}" target="_blank" rel="noopener noreferrer" class="th-btn btn-kdr-primary">
-                        <i class="fab fa-google me-2"></i>Write a review on Google
-                    </a>
-                </div>
-                @endif
-            </div>
-        </div>
 
         @if(!empty($googleData['error']))
             <div class="alert alert-warning mb-4" role="alert">{{ $googleData['error'] }}</div>

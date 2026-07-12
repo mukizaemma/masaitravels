@@ -7,9 +7,15 @@
 @endphp
 
 <section class="py-5 mt-4">
+    <div class="container-fluid px-0 mb-4">
+        @include('frontend.partials.mt-page-banner', [
+            'pageKey' => 'list_your_car',
+            'fallbackEyebrow' => 'Partner programme',
+            'fallbackTitle' => 'Partner with Masai Business Travels',
+            'fallbackCaption' => 'Are you a driver or car owner with a quality vehicle? Share your details — our team will review and contact you if we can add your car to our fleet.',
+        ])
+    </div>
     <div class="container col-lg-8">
-        <h1 class="kdr-section-title mb-2">Partner with Masai Business Travels</h1>
-        <p class="text-muted mb-4">Are you a driver or car owner with a quality vehicle? Share your details — our team will review and contact you if we can add your car to our fleet.</p>
 
         @if($errors->any())
         <div class="alert alert-danger">

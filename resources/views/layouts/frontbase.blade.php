@@ -6,9 +6,35 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>@yield('title', optional($setting)->company ?? 'Masai Business Travels')</title>
     <meta name="author" content="{{ optional($setting)->company ?? 'Masai Business Travels' }}">
-    <meta name="description" content="{{ optional($setting)->tagline ?? 'Premium car rentals in Rwanda. Self-drive or with driver — daily, weekly & monthly.' }}">
-    <meta name="keywords" content="{{ optional($setting)->company ?? 'Masai Business Travels' }}">
+    @php
+        $seoDescription = trim($__env->yieldContent('meta_description', optional($setting)->tagline ?? 'Premium car rentals in Rwanda. Self-drive or with driver — daily, weekly & monthly.'));
+        $seoTitle = trim($__env->yieldContent('title', optional($setting)->company ?? 'Masai Business Travels'));
+        $seoImageDefault = optional($setting)->logo
+            ? asset('storage/images/' . ltrim(optional($setting)->logo, '/'))
+            : (file_exists(public_path('assets/img/masai/fleet-showcase.png'))
+                ? asset('assets/img/masai/fleet-showcase.png')
+                : asset('assets/img/favicons/apple-icon-180x180.png'));
+        $seoImage = trim($__env->yieldContent('meta_image'));
+        if ($seoImage === '') {
+            $seoImage = $seoImageDefault;
+        }
+        $seoUrl = url()->current();
+    @endphp
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="keywords" content="@yield('meta_keywords', (optional($setting)->company ?? 'Masai Business Travels') . ', car rental Kigali, Rwanda car hire, Kia Sorento')">
     <meta name="robots" content="INDEX,FOLLOW">
+    <link rel="canonical" href="@yield('canonical', $seoUrl)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ optional($setting)->company ?? 'Masai Business Travels' }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="@yield('canonical', $seoUrl)">
+    <meta property="og:image" content="{{ $seoImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
 
     <!-- Mobile Specific Metas -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">

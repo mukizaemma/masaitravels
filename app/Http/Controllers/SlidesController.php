@@ -41,8 +41,7 @@ class SlidesController extends Controller
         $data->sort_order = (int) $request->input('sort_order', 0);
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('public/images/slides');
-            $data->image = '/' . basename($path);
+            $data->image = '/' . storeOptimizedImage($request->file('image'), 'public/images/slides');
         }
 
         $data->save();
@@ -81,8 +80,7 @@ class SlidesController extends Controller
             if ($old && Storage::exists('public/images/slides/' . $old)) {
                 Storage::delete('public/images/slides/' . $old);
             }
-            $path = $request->file('image')->store('public/images/slides');
-            $data->image = '/' . basename($path);
+            $data->image = '/' . storeOptimizedImage($request->file('image'), 'public/images/slides');
         }
 
         $data->save();
@@ -116,9 +114,7 @@ class SlidesController extends Controller
 
         if ($request->hasFile('image')) {
             $dir = 'public/images/gallery';
-            $path = $request->file('image')->store($dir);
-            $fileName = str_replace($dir, '', $path);
-            $data->image = $fileName;
+            $data->image = '/' . storeOptimizedImage($request->file('image'), $dir);
         }
 
         $stored = $data->save();
@@ -148,9 +144,7 @@ class SlidesController extends Controller
 
         if ($request->hasFile('image') && request('image') != '') {
             $dir = 'public/images/gallery';
-            $path = $request->file('image')->store($dir);
-            $fileName = str_replace($dir, '', $path);
-            $data->image = $fileName;
+            $data->image = '/' . storeOptimizedImage($request->file('image'), $dir);
         }
 
         $data->update();

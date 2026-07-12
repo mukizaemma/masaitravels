@@ -15,13 +15,15 @@
 @endphp
 
 <section class="kdr-faq-page py-5 mt-4">
+    <div class="container-fluid px-0 mb-4 mb-lg-5">
+        @include('frontend.partials.mt-page-banner', [
+            'pageKey' => 'faq',
+            'fallbackEyebrow' => 'Help centre',
+            'fallbackTitle' => 'Frequently Asked Questions',
+            'fallbackCaption' => 'Answers about renting, bookings, reviews, and our fleet in Kigali.',
+        ])
+    </div>
     <div class="container">
-        <div class="row justify-content-center mb-4 mb-lg-5">
-            <div class="col-lg-10 text-center">
-                <h1 class="kdr-section-title mb-2">Frequently Asked Questions</h1>
-                <p class="text-muted mb-0">Answers about renting, bookings, reviews, and our fleet in Kigali.</p>
-            </div>
-        </div>
 
         <div class="row g-4 g-lg-5 align-items-start">
             {{-- Column 1: FAQ --}}

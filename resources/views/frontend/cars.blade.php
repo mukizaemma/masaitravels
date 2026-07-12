@@ -8,24 +8,16 @@
 @endphp
 
 <section class="kdr-cars-page mt-fleet-page py-4 py-lg-5">
+    <div class="container-fluid px-0">
+        @include('frontend.partials.mt-page-banner', [
+            'pageKey' => 'fleet',
+            'fallbackEyebrow' => 'Our fleet',
+            'fallbackTitle' => 'Premium cars for every journey',
+            'fallbackCaption' => 'Kia Sorento SUVs and executive vehicles — self-drive or with a professional driver. Clear daily rates · Long-term hire negotiated on request.',
+            'actionsHtml' => '<button type="button" class="th-btn btn-kdr-primary" data-bs-toggle="modal" data-bs-target="#carRentalRequestModal"><i class="fas fa-paper-plane me-2"></i>Request a quote</button>',
+        ])
+    </div>
     <div class="container">
-        <div class="mt-page-hero kdr-cars-hero mb-4">
-            <div class="row align-items-end g-4">
-                <div class="col-lg-8">
-                    <p class="mt-section-head__eyebrow mb-2">Our fleet</p>
-                    <h1 class="kdr-cars-hero__title">Premium cars for every journey</h1>
-                    <p class="kdr-cars-hero__lead mb-0">
-                        Kia Sorento SUVs and executive vehicles — self-drive or with a professional driver.
-                        Clear daily rates · Long-term hire negotiated on request.
-                    </p>
-                </div>
-                <div class="col-lg-4 text-lg-end">
-                    <button type="button" class="th-btn btn-kdr-primary" data-bs-toggle="modal" data-bs-target="#carRentalRequestModal">
-                        <i class="fas fa-paper-plane me-2"></i>Request a quote
-                    </button>
-                </div>
-            </div>
-        </div>
 
         <div class="kdr-cars-filters mt-fleet-filters mb-4">
             <form id="carsFilterForm" method="get" action="{{ route('showCars') }}" class="kdr-cars-filters__form">

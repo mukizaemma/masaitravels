@@ -1,5 +1,10 @@
 @extends('layouts.frontbase')
 
+@section('title', $car->name . ' — ' . (optional($setting)->company ?? 'Masai Business Travels'))
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($car->description ?? ($car->name . ' car hire in Rwanda. Clear daily rates.')), 160))
+@section('meta_image', $car->image ? asset('storage/images/cars/' . ltrim($car->image, '/')) : '')
+@section('canonical', route('carDetails', $car->slug))
+
 @section('content')
 @php
     $galleryImages = collect();

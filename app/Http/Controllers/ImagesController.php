@@ -28,9 +28,7 @@ class ImagesController extends Controller
         // Uploading image
         if ($request->hasFile('image')) {
             $dir = 'public/images/gallery';
-            $path = $request->file('image')->store($dir);
-            $fileName = str_replace($dir, '', $path);
-            $data->image = $fileName;
+            $data->image = '/' . storeOptimizedImage($request->file('image'), $dir);
         }
 
         $stored = $data->save();
@@ -60,14 +58,7 @@ class ImagesController extends Controller
 
         if ($request->hasFile('image') && request('image') != '') {
             $dir = 'public/images/gallery';
-
-            if (File::exists($dir)) {
-                unlink($dir);
-            }
-            $path = $request->file('image')->store($dir);
-            $fileName = str_replace($dir, '', $path);
-
-            $data->image = $fileName;
+            $data->image = '/' . storeOptimizedImage($request->file('image'), $dir);
         }
 
         $updated = $data->update();

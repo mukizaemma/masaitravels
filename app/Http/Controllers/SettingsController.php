@@ -92,10 +92,7 @@ class SettingsController extends Controller
             if (File::exists($dir)) {
                 unlink($dir);
             }
-            $path = $request->file('logo')->store($dir);
-            $fileName = str_replace($dir, '', $path);
-
-            $data->logo = $fileName;
+            $data->logo = '/' . storeOptimizedImage($request->file('logo'), $dir);
         }
 
 
@@ -104,8 +101,7 @@ class SettingsController extends Controller
             if ($data->donate && File::exists($dir . $data->donate)) {
                 @unlink($dir . $data->donate);
             }
-            $path = $request->file('donate')->store($dir);
-            $data->donate = str_replace($dir, '', $path);
+            $data->donate = '/' . storeOptimizedImage($request->file('donate'), $dir);
         }
 
         $saved = $data->save();
@@ -197,32 +193,28 @@ class SettingsController extends Controller
             if ($data->image1 && \Illuminate\Support\Facades\Storage::exists($dir . $data->image1)) {
                 \Illuminate\Support\Facades\Storage::delete($dir . $data->image1);
             }
-            $path = $request->file('image1')->store($dir);
-            $data->image1 = str_replace($dir, '', $path);
+                        $data->image1 = '/' . storeOptimizedImage($request->file('image1'), rtrim($dir, '/'));
         }
 
         if ($request->hasFile('image2') && $request->file('image2')->isValid()) {
             if ($data->image2 && \Illuminate\Support\Facades\Storage::exists($dir . $data->image2)) {
                 \Illuminate\Support\Facades\Storage::delete($dir . $data->image2);
             }
-            $path = $request->file('image2')->store($dir);
-            $data->image2 = str_replace($dir, '', $path);
+                        $data->image2 = '/' . storeOptimizedImage($request->file('image2'), rtrim($dir, '/'));
         }
 
         if ($request->hasFile('image3') && $request->file('image3')->isValid()) {
             if ($data->image3 && \Illuminate\Support\Facades\Storage::exists($dir . $data->image3)) {
                 \Illuminate\Support\Facades\Storage::delete($dir . $data->image3);
             }
-            $path = $request->file('image3')->store($dir);
-            $data->image3 = str_replace($dir, '', $path);
+                        $data->image3 = '/' . storeOptimizedImage($request->file('image3'), rtrim($dir, '/'));
         }
 
         if ($request->hasFile('image4') && $request->file('image4')->isValid()) {
             if ($data->image4 && \Illuminate\Support\Facades\Storage::exists($dir . $data->image4)) {
                 \Illuminate\Support\Facades\Storage::delete($dir . $data->image4);
             }
-            $path = $request->file('image4')->store($dir);
-            $data->image4 = str_replace($dir, '', $path);
+                        $data->image4 = '/' . storeOptimizedImage($request->file('image4'), rtrim($dir, '/'));
         }
 
         $data->save();
@@ -244,32 +236,28 @@ class SettingsController extends Controller
             if ($data->home_header_image && \Illuminate\Support\Facades\Storage::exists($dir . $data->home_header_image)) {
                 \Illuminate\Support\Facades\Storage::delete($dir . $data->home_header_image);
             }
-            $path = $request->file('home_header_image')->store($dir);
-            $data->home_header_image = str_replace($dir, '', $path);
+                        $data->home_header_image = '/' . storeOptimizedImage($request->file('home_header_image'), rtrim($dir, '/'));
         }
 
         if ($request->hasFile('home_background_image') && $request->file('home_background_image')->isValid()) {
             if ($data->home_background_image && \Illuminate\Support\Facades\Storage::exists($dir . $data->home_background_image)) {
                 \Illuminate\Support\Facades\Storage::delete($dir . $data->home_background_image);
             }
-            $path = $request->file('home_background_image')->store($dir);
-            $data->home_background_image = str_replace($dir, '', $path);
+                        $data->home_background_image = '/' . storeOptimizedImage($request->file('home_background_image'), rtrim($dir, '/'));
         }
 
         if ($request->hasFile('why_trust_background_image') && $request->file('why_trust_background_image')->isValid()) {
             if ($data->why_trust_background_image && \Illuminate\Support\Facades\Storage::exists($dir . $data->why_trust_background_image)) {
                 \Illuminate\Support\Facades\Storage::delete($dir . $data->why_trust_background_image);
             }
-            $path = $request->file('why_trust_background_image')->store($dir);
-            $data->why_trust_background_image = str_replace($dir, '', $path);
+                        $data->why_trust_background_image = '/' . storeOptimizedImage($request->file('why_trust_background_image'), rtrim($dir, '/'));
         }
 
         if ($request->hasFile('contact_us_middle_image') && $request->file('contact_us_middle_image')->isValid()) {
             if ($data->contact_us_middle_image && \Illuminate\Support\Facades\Storage::exists($dir . $data->contact_us_middle_image)) {
                 \Illuminate\Support\Facades\Storage::delete($dir . $data->contact_us_middle_image);
             }
-            $path = $request->file('contact_us_middle_image')->store($dir);
-            $data->contact_us_middle_image = str_replace($dir, '', $path);
+                        $data->contact_us_middle_image = '/' . storeOptimizedImage($request->file('contact_us_middle_image'), rtrim($dir, '/'));
         }
 
         $data->save();
@@ -316,8 +304,8 @@ class SettingsController extends Controller
             // Delete old file
             File::delete($dir . $data->image);
             // Store new file
-            $fileName = $request->file('image')->store($dir);
-            $data->image = str_replace($dir, '', $fileName);
+            $fileName = '/' . storeOptimizedImage($request->file('image'), rtrim($dir, '/'));
+            $data->image = $fileName;
             $image[] = 'image';
         }
 
@@ -369,8 +357,8 @@ class SettingsController extends Controller
             // Delete old file
             File::delete($dir . $data->image);
             // Store new file
-            $fileName = $request->file('image')->store($dir);
-            $data->image = str_replace($dir, '', $fileName);
+            $fileName = '/' . storeOptimizedImage($request->file('image'), rtrim($dir, '/'));
+            $data->image = $fileName;
             $image[] = 'image';
         }
 
@@ -427,8 +415,7 @@ class SettingsController extends Controller
             if ($data->hero_image) {
                 \Illuminate\Support\Facades\File::delete($dir . $data->hero_image);
             }
-            $stored = $request->file('hero_image')->store($dir);
-            $data->hero_image = str_replace($dir, '', $stored);
+            $data->hero_image = '/' . storeOptimizedImage($request->file('hero_image'), rtrim($dir, '/'));
         }
 
         $data->save();

@@ -84,8 +84,9 @@
 
                                     <div class="col-lg-8">
                                         <label class="form-label">Change Cover Image</label>
-                                        <input type="file" name="cover_image" class="form-control" accept="image/*">
-                                        <small class="text-muted">Leave empty to keep current image</small>
+                                        @include('partials.upload-image-hint')
+                                        <input type="file" name="cover_image" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif">
+                                        <small class="text-muted">Leave empty to keep current image. Max stored size 700 KB.</small>
                                     </div>
                                 </div>
 

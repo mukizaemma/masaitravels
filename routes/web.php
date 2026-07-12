@@ -42,6 +42,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::put('/admin/faqs/{faq}', [App\Http\Controllers\Admin\AdminFaqController::class, 'update'])->name('admin.faqs.update');
     Route::delete('/admin/faqs/{faq}', [App\Http\Controllers\Admin\AdminFaqController::class, 'destroy'])->name('admin.faqs.destroy');
 
+    Route::get('/admin/page-headers', [App\Http\Controllers\Admin\AdminPageHeaderController::class, 'index'])->name('admin.page-headers.index');
+    Route::get('/admin/page-headers/{pageHeader}/edit', [App\Http\Controllers\Admin\AdminPageHeaderController::class, 'edit'])->name('admin.page-headers.edit');
+    Route::put('/admin/page-headers/{pageHeader}', [App\Http\Controllers\Admin\AdminPageHeaderController::class, 'update'])->name('admin.page-headers.update');
+
     Route::get('/admin/home-hire', [App\Http\Controllers\Admin\AdminHomeHireController::class, 'index'])->name('admin.home-hire.index');
     Route::put('/admin/home-hire/intro', [App\Http\Controllers\Admin\AdminHomeHireController::class, 'updateIntro'])->name('admin.home-hire.intro.update');
     Route::post('/admin/home-hire/scenarios', [App\Http\Controllers\Admin\AdminHomeHireController::class, 'storeScenario'])->name('admin.home-hire.scenarios.store');
@@ -181,6 +185,9 @@ Route::middleware(['auth', 'allow.booking.owner'])->group(function () {
 | Public site (Kigali Drive Rentals)
 |--------------------------------------------------------------------------
 */
+Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
+Route::get('/robots.txt', [App\Http\Controllers\SitemapController::class, 'robots'])->name('robots');
+
 Route::middleware(['redirect.admin'])->group(function () {
     Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
     Route::get('/about-us', [App\Http\Controllers\HomeController::class, 'about'])->name('about');

@@ -97,8 +97,9 @@
                     <div class="row g-3">
                         <div class="col-12">
                             <label class="form-label">Hero image <span class="text-danger">*</span></label>
-                            <input type="file" name="image" class="form-control" accept="image/*" required>
-                            <small class="text-muted">Recommended 1900×800 px, under 650 KB.</small>
+                            @include('partials.upload-image-hint')
+                            <input type="file" name="image" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                            <small class="text-muted">Recommended ~1900×800 px. Stored max 700 KB (auto-resized if larger).</small>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Caption</label>

@@ -2301,3 +2301,89 @@ body.masai-travels .kdr-car-detail__content {
         margin-top: 0.5rem;
     }
 }
+
+/* ── Page header banners (admin-managed) ── */
+body.masai-travels .mt-page-banner {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+body.masai-travels .mt-page-banner--plain {
+    padding: 1.25rem 0 0.5rem;
+}
+
+body.masai-travels .mt-page-banner--has-image {
+    min-height: clamp(200px, 32vh, 320px);
+    display: flex;
+    align-items: flex-end;
+    padding: 0 0 2rem;
+}
+
+body.masai-travels .mt-page-banner__media {
+    position: absolute;
+    inset: 0;
+    background-image: var(--mt-banner-image);
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.02);
+}
+
+body.masai-travels .mt-page-banner__veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        100deg,
+        rgba(10, 10, 10, 0.88) 0%,
+        rgba(10, 10, 10, 0.62) 45%,
+        rgba(10, 10, 10, 0.35) 100%
+    );
+}
+
+body.masai-travels .mt-page-banner__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+body.masai-travels .mt-page-banner__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--mt-gold);
+    margin: 0;
+}
+
+body.masai-travels .mt-page-banner__title {
+    font-family: var(--mt-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 4vw, 2.6rem);
+    line-height: 1.15;
+    margin: 0 0 0.65rem;
+    color: inherit;
+}
+
+body.masai-travels .mt-page-banner--has-image .mt-page-banner__title {
+    color: #fff;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+body.masai-travels .mt-page-banner__caption {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    max-width: 40rem;
+    color: var(--mt-muted);
+}
+
+body.masai-travels .mt-page-banner--has-image .mt-page-banner__caption {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+body.masai-travels.theme-dark .mt-page-banner--plain .mt-page-banner__title {
+    color: #fff;
+}
+
+body.masai-travels.theme-light .mt-page-banner--plain .mt-page-banner__title {
+    color: var(--mt-black);
+}

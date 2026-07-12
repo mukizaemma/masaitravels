@@ -187,11 +187,10 @@
                                         <div class="row">
                                             <div class="col-lg-6 col-sm-12">
                                                 <label for="image" class="form-label">Cover Image</label>
+                                                @include('partials.upload-image-hint')
                                                 <div class="input-group">
-
                                                     <input type="file" name="image" class="form-control"
-                                                        id="image">
-
+                                                        id="image" accept="image/jpeg,image/png,image/webp,image/gif">
                                                 </div>
                                             </div>
                                         </div>

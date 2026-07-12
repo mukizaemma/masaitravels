@@ -58,8 +58,7 @@ class BlogsController extends Controller
     {
         $fileName = '';
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('public/images/blogs');
-            $fileName = basename($path);
+            $fileName = storeOptimizedImage($request->file('image'), 'public/images/blogs');
         }
 
         $slug = Str::of($request->input('title'))->slug('-');
@@ -120,11 +119,10 @@ class BlogsController extends Controller
             $post = Blog::findOrFail($id);
 
             if ($request->hasFile('image')) {
-                $path = $request->file('image')->store('public/images/blogs');
                 if ($post->image) {
                     Storage::delete('public/images/blogs/'.$post->image);
                 }
-                $post->image = basename($path);
+                $post->image = storeOptimizedImage($request->file('image'), 'public/images/blogs');
             }
 
             foreach (['title', 'body', 'status'] as $field) {

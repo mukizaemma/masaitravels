@@ -12,14 +12,21 @@
 
 @php
     $about = $about ?? null;
-    $headerImage = (optional($setting)->home_header_image ?? null)
-        ? asset('storage/images/site/' . optional($setting)->home_header_image)
-        : ($about && $about->image1 ? asset('storage/images/about/' . $about->image1) : null);
+    $pageHeader = \App\Models\PageHeader::resolve('about', [
+        'eyebrow' => 'About us',
+        'title' => optional($about)->title ?? 'About Masai Business Travels',
+        'caption' => optional($about)->subTitle ?? "Rwanda's trusted car rental partner in Kigali.",
+    ]);
+    $headerImage = $pageHeader['image_url']
+        ?: ((optional($setting)->home_header_image ?? null)
+            ? asset('storage/images/site/' . ltrim(optional($setting)->home_header_image, '/'))
+            : ($about && $about->image1 ? asset('storage/images/about/' . $about->image1) : null));
     $storyImage = ($about && $about->image2)
         ? asset('storage/images/about/' . $about->image2)
         : null;
-    $title = optional($about)->title ?? 'About Kigali Drive Rentals';
-    $tagline = optional($about)->subTitle ?? 'Rwanda\'s trusted car rental partner in Kigali.';
+    $title = $pageHeader['title'] ?? (optional($about)->title ?? 'About Masai Business Travels');
+    $tagline = $pageHeader['caption'] ?? (optional($about)->subTitle ?? "Rwanda's trusted car rental partner in Kigali.");
+    $eyebrow = $pageHeader['eyebrow'] ?? 'About us';
     $ctaFleet = optional($about)->cta_book_url ?? route('showCars');
     $ctaContact = optional($about)->cta_contact_url ?? route('contact');
     $wa = (optional($setting)->whatsapp_enabled ?? true) && (optional($setting)->whatsapp ?? optional($setting)->phone)
@@ -35,7 +42,7 @@
     @endif
     <div class="kdr-about-hero__overlay" aria-hidden="true"></div>
     <div class="container kdr-about-hero__content">
-        <span class="kdr-about-hero__eyebrow">About us</span>
+        <span class="kdr-about-hero__eyebrow">{{ $eyebrow }}</span>
         <h1 class="kdr-about-hero__title">{{ $title }}</h1>
         <p class="kdr-about-hero__lead">{{ $tagline }}</p>
     </div>

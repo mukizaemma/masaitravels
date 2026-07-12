@@ -2,24 +2,16 @@
 
 @section('content')
 <section class="kdr-services-page mt-services-page py-4 py-lg-5">
+    <div class="container-fluid px-0">
+        @include('frontend.partials.mt-page-banner', [
+            'pageKey' => 'services',
+            'fallbackEyebrow' => 'Our services',
+            'fallbackTitle' => 'Premium mobility across Rwanda',
+            'fallbackCaption' => 'Self-drive and chauffeur hire, airport transfers, corporate fleet solutions, and long-term packages — one trusted team for locals, visitors, and businesses.',
+            'actionsHtml' => '<a href="' . e(route('contact')) . '" class="th-btn btn-kdr-primary"><i class="fas fa-comments me-2"></i>Talk to our team</a>',
+        ])
+    </div>
     <div class="container">
-        <div class="mt-page-hero kdr-cars-hero mb-4 mb-lg-5">
-            <div class="row align-items-end g-4">
-                <div class="col-lg-8">
-                    <p class="mt-section-head__eyebrow mb-2">Our services</p>
-                    <h1 class="kdr-cars-hero__title">Premium mobility across Rwanda</h1>
-                    <p class="kdr-cars-hero__lead mb-0">
-                        Self-drive and chauffeur hire, airport transfers, corporate fleet solutions, and long-term packages —
-                        one trusted team for locals, visitors, and businesses.
-                    </p>
-                </div>
-                <div class="col-lg-4 text-lg-end">
-                    <a href="{{ route('contact') }}" class="th-btn btn-kdr-primary">
-                        <i class="fas fa-comments me-2"></i>Talk to our team
-                    </a>
-                </div>
-            </div>
-        </div>
 
         @if($services->count() > 0)
         <div class="row g-4">

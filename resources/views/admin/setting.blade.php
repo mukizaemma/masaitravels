@@ -157,6 +157,11 @@
 
                                 <!-- Logo Section -->
                                 <h4 class="mb-3">Logo</h4>
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        @include('partials.upload-image-hint')
+                                    </div>
+                                </div>
                                 <div class="row mb-4" style="display: flex; justify-content: space-between; align-items: center;">
                                     <!-- Header Logo -->
                                     <div class="col-lg-6 text-center" style="padding: 20px; border: 1px solid #ddd; border-radius: 10px;">
@@ -167,7 +172,7 @@
                                         </div>
                                         @endif
                                         <label for="logo" class="form-label" style="margin-top: 10px;">Change the Header Logo</label>
-                                        <input type="file" class="form-control mt-2" name="logo">
+                                        <input type="file" class="form-control mt-2" name="logo" accept="image/jpeg,image/png,image/webp,image/gif">
                                     </div>
                                 
                                     @if(\Illuminate\Support\Facades\Schema::hasColumn('settings', 'donate'))
@@ -180,7 +185,7 @@
                                         </div>
                                         @endif
                                         <label for="donate" class="form-label" style="margin-top: 10px;">Change the Footer Logo</label>
-                                        <input type="file" class="form-control mt-2" name="donate">
+                                        <input type="file" class="form-control mt-2" name="donate" accept="image/jpeg,image/png,image/webp,image/gif">
                                     </div>
                                     @endif
                                 </div>

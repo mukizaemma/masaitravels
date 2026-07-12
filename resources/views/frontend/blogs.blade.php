@@ -2,13 +2,15 @@
 
 @section('content')
 <section class="th-blog-wrapper space-top space-extra-bottom">
+    <div class="container-fluid px-0">
+        @include('frontend.partials.mt-page-banner', [
+            'pageKey' => 'updates',
+            'fallbackEyebrow' => 'Newsroom',
+            'fallbackTitle' => 'Updates & news',
+            'fallbackCaption' => 'Tips, announcements, and news from Masai Business Travels.',
+        ])
+    </div>
     <div class="container py-4">
-        <div class="row mb-4">
-            <div class="col-lg-8">
-                <h1 class="kdr-section-title mb-2">Updates &amp; news</h1>
-                <p class="text-muted mb-0">Tips, announcements, and news from Kigali Drive Rentals.</p>
-            </div>
-        </div>
 
         <div class="row">
             <div class="col-xxl-8 col-lg-7">

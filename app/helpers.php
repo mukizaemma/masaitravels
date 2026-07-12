@@ -60,3 +60,15 @@ if (!function_exists('formatMoney')) {
         return formatRwf($amount, $decimals);
     }
 }
+
+if (! function_exists('storeOptimizedImage')) {
+    /**
+     * Store an uploaded image with automatic resize when over 700 KB.
+     *
+     * @return string Basename of the stored file
+     */
+    function storeOptimizedImage(\Illuminate\Http\UploadedFile $file, string $directory): string
+    {
+        return app(\App\Services\ImageUploadService::class)->store($file, $directory);
+    }
+}

@@ -4,11 +4,15 @@
 
 @section('content')
 <section class="kdr-car-detail py-4 py-lg-5">
+    <div class="container-fluid px-0">
+        @include('frontend.partials.mt-page-banner', [
+            'pageKey' => 'terms',
+            'fallbackEyebrow' => 'Policies',
+            'fallbackTitle' => 'Terms & Conditions',
+            'fallbackCaption' => 'Rental policies for Masai Business Travels.',
+        ])
+    </div>
     <div class="container">
-        <div class="kdr-cars-hero mb-4 mb-lg-5">
-            <h1 class="kdr-cars-hero__title mb-1">Terms &amp; Conditions</h1>
-            <p class="kdr-cars-hero__lead mb-0">Rental policies for Kigali Drive Rentals.</p>
-        </div>
 
         <div class="row g-4 g-lg-5 align-items-start">
             <div class="col-lg-8">

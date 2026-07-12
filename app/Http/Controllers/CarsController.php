@@ -79,9 +79,9 @@ class CarsController extends Controller
             'total_units' => 'nullable|integer|min:1',
             'brand' => 'nullable|string|max:100',
             'advert_type' => 'required|in:rent',
-            'cover_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5120',
+            'cover_image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
             'car_images' => 'nullable|array',
-            'car_images.*' => 'image|mimes:jpeg,png,jpg,gif|max:5120',
+            'car_images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:10240',
             'description' => 'nullable|string',
         ]);
 
@@ -89,9 +89,7 @@ class CarsController extends Controller
             // Handle cover image
             $coverImageName = null;
             if ($request->hasFile('cover_image')) {
-                $coverFile = $request->file('cover_image');
-                $coverPath = $coverFile->store('public/images/cars');
-                $coverImageName = basename($coverPath);
+                $coverImageName = storeOptimizedImage($request->file('cover_image'), 'public/images/cars');
             }
 
             // Generate slug
@@ -126,8 +124,7 @@ class CarsController extends Controller
             // Handle additional car images
             if ($request->hasFile('car_images')) {
                 foreach ($request->file('car_images') as $imageFile) {
-                    $imagePath = $imageFile->store('public/images/cars');
-                    $imageName = basename($imagePath);
+                    $imageName = storeOptimizedImage($imageFile, 'public/images/cars');
                     
                     \App\Models\Carimage::create([
                         'car_id' => $car->id,
@@ -179,9 +176,9 @@ class CarsController extends Controller
                 'seats' => 'nullable|integer|min:1',
                 'brand' => 'nullable|string|max:100',
                 'advert_type' => 'required|in:rent',
-                'cover_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
+                'cover_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
                 'car_images' => 'nullable|array',
-                'car_images.*' => 'image|mimes:jpeg,png,jpg,gif|max:5120',
+                'car_images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:10240',
                 'description' => 'nullable|string',
                 'status' => 'required|in:available,rented,maintenance',
                 'total_units' => 'nullable|integer|min:1',
@@ -194,9 +191,7 @@ class CarsController extends Controller
                 Storage::delete('public/images/cars/' . $car->image);
                 }
                 
-                $coverFile = $request->file('cover_image');
-                $coverPath = $coverFile->store('public/images/cars');
-                $car->image = basename($coverPath);
+                $car->image = storeOptimizedImage($request->file('cover_image'), 'public/images/cars');
             }
     
             // Update car details
@@ -232,8 +227,7 @@ class CarsController extends Controller
             // Handle additional car images
             if ($request->hasFile('car_images')) {
                 foreach ($request->file('car_images') as $imageFile) {
-                    $imagePath = $imageFile->store('public/images/cars');
-                    $imageName = basename($imagePath);
+                    $imageName = storeOptimizedImage($imageFile, 'public/images/cars');
                     
                     Carimage::create([
                         'car_id' => $car->id,
@@ -289,13 +283,12 @@ class CarsController extends Controller
             
             $request->validate([
                 'images' => 'required|array',
-                'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:5120',
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:10240',
             ]);
 
             if ($request->hasFile('images')) {
                 foreach ($request->file('images') as $imageFile) {
-                    $imagePath = $imageFile->store('public/images/cars');
-                    $imageName = basename($imagePath);
+                    $imageName = storeOptimizedImage($imageFile, 'public/images/cars');
                     
                     Carimage::create([
                         'car_id' => $car->id,

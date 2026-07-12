@@ -8,24 +8,16 @@
 @endphp
 
 <section class="mt-contact-page py-4 py-lg-5">
+    <div class="container-fluid px-0">
+        @include('frontend.partials.mt-page-banner', [
+            'pageKey' => 'contact',
+            'fallbackEyebrow' => 'Get in touch',
+            'fallbackTitle' => 'Contact ' . $company,
+            'fallbackCaption' => 'Book a car, request a quote, or list your vehicle — reach us on WhatsApp or email. We respond quickly during business hours and monitor messages 24/7.',
+            'actionsHtml' => '<a href="' . e(route('showCars')) . '" class="th-btn btn-kdr-primary"><i class="fas fa-car me-2"></i>Browse fleet</a>',
+        ])
+    </div>
     <div class="container">
-        <div class="mt-page-hero kdr-cars-hero mb-4 mb-lg-5">
-            <div class="row align-items-end g-4">
-                <div class="col-lg-8">
-                    <p class="mt-section-head__eyebrow mb-2">Get in touch</p>
-                    <h1 class="kdr-cars-hero__title">Contact {{ $company }}</h1>
-                    <p class="kdr-cars-hero__lead mb-0">
-                        Book a car, request a quote, or list your vehicle — reach us on WhatsApp or email.
-                        We respond quickly during business hours and monitor messages 24/7.
-                    </p>
-                </div>
-                <div class="col-lg-4 text-lg-end">
-                    <a href="{{ route('showCars') }}" class="th-btn btn-kdr-primary">
-                        <i class="fas fa-car me-2"></i>Browse fleet
-                    </a>
-                </div>
-            </div>
-        </div>
 
         <div class="row g-4 mb-4 mb-lg-5">
             <div class="col-md-4">
