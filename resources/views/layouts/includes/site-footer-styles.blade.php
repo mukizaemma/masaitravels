@@ -267,8 +267,9 @@
         }
 
         .footer-book-btn.footer-book-btn--outline:hover {
-            background: rgba(197, 160, 89, 0.12) !important;
-            border-color: var(--kdr-gold) !important;
+            background: var(--mt-gold, #d4af37) !important;
+            color: var(--mt-black, #0a0a0a) !important;
+            border-color: var(--mt-gold, #d4af37) !important;
         }
 
         /* Social under Google reviews */

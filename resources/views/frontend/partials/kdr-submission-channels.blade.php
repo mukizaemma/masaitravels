@@ -9,8 +9,8 @@
     $selectedChannel = old('channel', $channelKeys[0] ?? null);
 
     $channelHints = [
-        'whatsapp' => 'We save your request in our system and notify our team. WhatsApp then opens in a <strong>new tab</strong> with your details ready to send.',
-        'email' => 'We save your request in our system and notify our team. Your email app then opens in a <strong>new tab</strong> with a draft addressed to us.',
+        'whatsapp' => 'We save your request, email you a confirmation, and open WhatsApp in a <strong>new tab</strong> so you can message our team.',
+        'email' => 'We save your request and email you an automatic confirmation. Our team is notified and will confirm fleet availability by email.',
     ];
 @endphp
 

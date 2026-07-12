@@ -339,16 +339,43 @@ class CarsController extends Controller
     public function updateBookingStatus(Request $request, $id)
     {
         try {
-            $booking = CarRental::findOrFail($id);
-            
+            $booking = CarRental::with('car')->findOrFail($id);
+
             $request->validate([
                 'status' => 'required|in:pending,confirmed,cancelled',
             ]);
-            
+
+            $previous = $booking->rental_status;
             $booking->rental_status = $request->status;
             $booking->save();
-            
-            return back()->with('success', 'Booking status updated successfully');
+
+            $message = 'Booking status updated successfully.';
+
+            if ($previous !== $request->status && in_array($request->status, ['confirmed', 'cancelled'], true)) {
+                $setting = Setting::first();
+                if ($setting) {
+                    $packageLabel = $booking->rental_package && $booking->car
+                        ? app(\App\Services\CarRentalPackageService::class)->labelFor($booking->car, $booking->rental_package)
+                        : null;
+
+                    $emailed = app(\App\Services\ReservationNotificationService::class)
+                        ->notifyCustomerBookingStatus($booking, $setting, $request->status, [
+                            'rental_package_label' => $packageLabel,
+                            'with_driver' => $booking->with_driver,
+                            'product_label' => $booking->car ? ('Car: ' . $booking->car->name) : null,
+                        ]);
+
+                    if ($emailed) {
+                        $message .= $request->status === 'confirmed'
+                            ? ' The customer was emailed that the vehicle is available.'
+                            : ' The customer was emailed about this update.';
+                    } elseif (filled($booking->email)) {
+                        $message .= ' Could not send the customer email — check mail/Resend settings.';
+                    }
+                }
+            }
+
+            return back()->with('success', $message);
         } catch (\Exception $e) {
             Log::error('Update booking status error: ' . $e->getMessage());
             return back()->with('error', 'Something went wrong while updating the booking');

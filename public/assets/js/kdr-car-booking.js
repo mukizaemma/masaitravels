@@ -80,6 +80,7 @@
             typeTabs.forEach(function (tab) {
                 const active = tab.getAttribute('data-booking-type') === type;
                 tab.classList.toggle('active', active);
+                tab.classList.toggle('is-active', active);
                 tab.setAttribute('aria-selected', active ? 'true' : 'false');
             });
             setPanelFieldsDisabled();
@@ -111,6 +112,8 @@
             if (btnNext) {
                 btnNext.textContent = step >= maxStep ? 'Review complete' : 'Continue';
                 btnNext.hidden = step >= maxStep;
+                btnNext.classList.toggle('flex-grow-1', step <= 1);
+                btnNext.classList.toggle('ms-auto', step > 1);
             }
             if (submitBtn) submitBtn.hidden = step < maxStep && activeType() === 'rent';
             updateChannelsVisibility();
@@ -259,6 +262,13 @@
         form.querySelectorAll('input[name="rental_package"]').forEach(function (radio) {
             radio.addEventListener('change', syncPackageHidden);
         });
+
+        // Prefer a default package so step 1 is never empty
+        const packageRadios = form.querySelectorAll('input[name="rental_package"]');
+        if (packageRadios.length && !form.querySelector('input[name="rental_package"]:checked')) {
+            packageRadios[0].checked = true;
+        }
+        syncPackageHidden();
 
         if (pickupDate) pickupDate.addEventListener('change', syncDropoffMin);
         if (dropoffDate) dropoffDate.addEventListener('change', updatePeriodSummary);

@@ -43,6 +43,14 @@
         @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             <i class="fa fa-check-circle me-2"></i>{{ session('success') }}
+            @if(session('booking_number'))
+                <div class="mt-2 small">
+                    Booking reference: <strong>#{{ session('booking_number') }}</strong>
+                    @if(session('customer_email_sent'))
+                        · Confirmation email sent
+                    @endif
+                </div>
+            @endif
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
         @endif
@@ -120,16 +128,16 @@
                         @endif
                     </div>
 
-                    <button type="button" class="th-btn btn-kdr-primary w-100 kdr-car-detail__book" data-bs-toggle="modal" data-bs-target="#carBookingModal">
+                    <a href="#mt-car-book" class="th-btn btn-kdr-primary w-100 kdr-car-detail__book js-scroll-to-book">
                         <i class="fas fa-calendar-check me-2" aria-hidden="true"></i>Book now
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
 
-        {{-- Description & specifications --}}
-        <div class="row g-4 mt-2">
-            <div class="col-lg-8">
+        {{-- About + sticky booking form --}}
+        <div class="row g-4 g-xl-5 mt-1 align-items-start kdr-car-detail__content">
+            <div class="col-lg-7">
                 @if(filled($car->description))
                 <div class="kdr-car-detail__block">
                     <h2 class="kdr-car-detail__heading">About this vehicle</h2>
@@ -143,7 +151,7 @@
                     <h2 class="kdr-car-detail__heading">Specifications</h2>
                     <div class="row g-3 kdr-car-detail__specs">
                         @if($car->model)
-                        <div class="col-sm-6 col-md-4">
+                        <div class="col-sm-6">
                             <div class="kdr-car-detail__spec">
                                 <i class="fas fa-car" aria-hidden="true"></i>
                                 <div>
@@ -154,7 +162,7 @@
                         </div>
                         @endif
                         @if($car->fuel_type)
-                        <div class="col-sm-6 col-md-4">
+                        <div class="col-sm-6">
                             <div class="kdr-car-detail__spec">
                                 <i class="fas fa-gas-pump" aria-hidden="true"></i>
                                 <div>
@@ -165,7 +173,7 @@
                         </div>
                         @endif
                         @if($car->transmission)
-                        <div class="col-sm-6 col-md-4">
+                        <div class="col-sm-6">
                             <div class="kdr-car-detail__spec">
                                 <i class="fas fa-cogs" aria-hidden="true"></i>
                                 <div>
@@ -176,7 +184,7 @@
                         </div>
                         @endif
                         @if($car->seats)
-                        <div class="col-sm-6 col-md-4">
+                        <div class="col-sm-6">
                             <div class="kdr-car-detail__spec">
                                 <i class="fas fa-users" aria-hidden="true"></i>
                                 <div>
@@ -188,6 +196,28 @@
                         @endif
                     </div>
                 </div>
+
+                <div class="kdr-car-detail__trust-row">
+                    <div class="kdr-car-detail__trust-item">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <span>Email confirmation on submit</span>
+                    </div>
+                    <div class="kdr-car-detail__trust-item">
+                        <i class="fas fa-car-side" aria-hidden="true"></i>
+                        <span>Fleet availability checked by our team</span>
+                    </div>
+                    <div class="kdr-car-detail__trust-item">
+                        <i class="fas fa-tag" aria-hidden="true"></i>
+                        <span>Clear RWF daily rates</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                @include('frontend.partials.car-booking-form', [
+                    'rentalPackages' => $rentalPackages,
+                    'bookingFormLayout' => 'inline',
+                ])
             </div>
         </div>
 
@@ -209,7 +239,6 @@
     </div>
 </section>
 
-@include('frontend.partials.car-booking-form', ['rentalPackages' => $rentalPackages])
 @endsection
 
 @push('scripts')
@@ -218,9 +247,24 @@
 <script src="{{ asset('assets/js/kdr-car-gallery.js') }}" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.js-scroll-to-book').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            var target = document.getElementById('mt-car-book');
+            if (!target) return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            window.setTimeout(function () {
+                var focusEl = target.querySelector('input:not([type="hidden"]), button.kdr-car-booking__next');
+                if (focusEl) focusEl.focus({ preventScroll: true });
+            }, 450);
+        });
+    });
+
     @if($errors->any() || (session('error') && old('car_id') == $car->id))
-    const bookingModal = new bootstrap.Modal(document.getElementById('carBookingModal'));
-    bookingModal.show();
+    var bookPanel = document.getElementById('mt-car-book');
+    if (bookPanel) {
+        bookPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     @endif
 });
 </script>

@@ -51,9 +51,7 @@
             {{ $details['greeting'] ?? 'Hello,' }}
         </p>
 
-        <p class="message">
-            {{ $details['body'] ?? '' }}
-        </p>
+        <p class="message" style="white-space: pre-line;">{{ $details['body'] ?? '' }}</p>
 
         <hr>
         <p class="message">

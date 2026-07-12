@@ -3,8 +3,12 @@
 namespace App\Services;
 
 use App\Mail\AdminNotification;
+use App\Mail\CarBookingCustomerMail;
+use App\Models\CarRental;
 use App\Models\Setting;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class ReservationNotificationService
 {
@@ -88,7 +92,7 @@ class ReservationNotificationService
         }
 
         $channels = app(SubmissionChannelService::class);
-        $email = $channels->adminEmail($setting, 'booking');
+        $email = $channels->adminEmail($setting, 'booking') ?: $setting->booking_email ?: $setting->email;
         if (! $email) {
             return;
         }
@@ -96,11 +100,70 @@ class ReservationNotificationService
         $company = $setting->company ?? 'Masai Business Travels';
         $body = $this->buildMessage($data, $company);
 
-        Mail::to($email)->send(new AdminNotification([
-            'subject' => 'Reservation #' . $data['booking_number'] . ' — ' . $company,
-            'greeting' => 'Hello,',
-            'body' => $body,
-            'lastline' => 'Manage this reservation in your admin dashboard.',
-        ]));
+        try {
+            Mail::to($email)->send(new AdminNotification([
+                'subject' => 'New car booking #' . $data['booking_number'] . ' — ' . $company,
+                'greeting' => 'Hello,',
+                'body' => $body,
+                'lastline' => 'Open Car bookings in admin to confirm whether this vehicle is available for the requested dates and package.',
+            ]));
+        } catch (Throwable $e) {
+            Log::warning('Failed to email admin about car booking: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    public function notifyCustomerBookingReceived(CarRental $booking, Setting $setting, array $payload = []): bool
+    {
+        if (! filled($booking->email)) {
+            return false;
+        }
+
+        $booking->loadMissing('car');
+        $company = $setting->company ?? 'Masai Business Travels';
+
+        try {
+            Mail::to($booking->email)->send(new CarBookingCustomerMail($booking, 'received', array_merge($payload, [
+                'company' => $company,
+            ])));
+
+            return true;
+        } catch (Throwable $e) {
+            Log::warning('Failed to email customer booking receipt: ' . $e->getMessage());
+
+            return false;
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    public function notifyCustomerBookingStatus(CarRental $booking, Setting $setting, string $status, array $payload = []): bool
+    {
+        if (! filled($booking->email)) {
+            return false;
+        }
+
+        $template = $status === 'confirmed' ? 'confirmed' : ($status === 'cancelled' ? 'cancelled' : null);
+        if (! $template) {
+            return false;
+        }
+
+        $booking->loadMissing('car');
+        $company = $setting->company ?? 'Masai Business Travels';
+
+        try {
+            Mail::to($booking->email)->send(new CarBookingCustomerMail($booking, $template, array_merge($payload, [
+                'company' => $company,
+            ])));
+
+            return true;
+        } catch (Throwable $e) {
+            Log::warning('Failed to email customer booking status: ' . $e->getMessage());
+
+            return false;
+        }
     }
 }

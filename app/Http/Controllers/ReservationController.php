@@ -155,7 +155,7 @@ class ReservationController extends Controller
             'additional_request' => $rental->additional_request,
         ], 'Car: ' . $car->name);
 
-        return $this->finish($request, $setting, $validated['channel'], $payload, $car->slug, 'car');
+        return $this->finish($request, $setting, $validated['channel'], $payload, $car->slug, 'car', $rental);
     }
 
     public function storeApartment(Request $request)
@@ -269,21 +269,45 @@ class ReservationController extends Controller
         return $dayLabel . ' (' . $pickupLabel . ' – ' . $dropoffLabel . ')';
     }
 
-    protected function finish(Request $request, Setting $setting, string $channel, array $payload, string $slug, string $type)
-    {
+    protected function finish(
+        Request $request,
+        Setting $setting,
+        string $channel,
+        array $payload,
+        string $slug,
+        string $type,
+        ?CarRental $carRental = null
+    ) {
         $message = $this->notifier->buildMessage($payload, $setting->company ?? null);
         $redirectUrl = $type === 'car' ? route('carDetails', $slug) : route('hotel', $slug);
-        $successMessage = 'Reservation submitted! Your booking number is #' . $payload['booking_number'] . '. Keep it for your review.';
+
+        $customerEmailed = false;
+        if ($type === 'car' && $carRental) {
+            $this->notifier->notifyAdmin($payload, $setting, true);
+            $customerEmailed = $this->notifier->notifyCustomerBookingReceived($carRental, $setting, $payload);
+        }
+
+        $successMessage = 'Booking request submitted. Your booking number is #' . $payload['booking_number'] . '.';
+        if ($customerEmailed) {
+            $successMessage .= ' A confirmation email was sent to ' . $payload['email'] . '.';
+        } elseif (! empty($payload['email'])) {
+            $successMessage .= ' We could not send the email automatically — please keep your booking number for reference.';
+        } else {
+            $successMessage .= ' Keep this number for your records.';
+        }
+        $successMessage .= ' Our team will confirm fleet availability shortly.';
+
         $flash = [
             'booking_number' => $payload['booking_number'],
             'reservation_message' => $message,
+            'customer_email_sent' => $customerEmailed,
         ];
-
-        $company = $setting->company ?? 'Masai Business Travels';
 
         if ($channel === 'whatsapp') {
             $externalUrl = $this->channels->whatsappUrl($setting, $message);
             if ($externalUrl) {
+                $successMessage .= ' WhatsApp will open so you can message our team.';
+
                 return $this->channels->submissionResponse($request, $redirectUrl, $successMessage, $externalUrl, $flash);
             }
 
@@ -293,19 +317,25 @@ class ReservationController extends Controller
         }
 
         if ($channel === 'email') {
-            $adminEmail = $this->channels->adminEmail($setting, 'booking');
-            if ($adminEmail) {
-                $subject = 'Reservation #' . $payload['booking_number'] . ' — ' . $company;
-                $externalUrl = 'mailto:' . $adminEmail
-                    . '?subject=' . rawurlencode($subject)
-                    . '&body=' . rawurlencode($message);
+            // Server-side email (Resend/SMTP) already notified admin + customer above for cars.
+            if ($type !== 'car') {
+                $adminEmail = $this->channels->adminEmail($setting, 'booking');
+                if ($adminEmail) {
+                    $company = $setting->company ?? 'Masai Business Travels';
+                    $subject = 'Reservation #' . $payload['booking_number'] . ' — ' . $company;
+                    $externalUrl = 'mailto:' . $adminEmail
+                        . '?subject=' . rawurlencode($subject)
+                        . '&body=' . rawurlencode($message);
 
-                return $this->channels->submissionResponse($request, $redirectUrl, $successMessage, $externalUrl, $flash);
+                    return $this->channels->submissionResponse($request, $redirectUrl, $successMessage, $externalUrl, $flash);
+                }
+
+                throw ValidationException::withMessages([
+                    'channel' => 'Email is not available right now. Please choose WhatsApp or contact us by phone.',
+                ]);
             }
 
-            throw ValidationException::withMessages([
-                'channel' => 'Email is not available right now. Please choose WhatsApp or contact us by phone.',
-            ]);
+            return $this->channels->submissionResponse($request, $redirectUrl, $successMessage, null, $flash);
         }
 
         return $this->channels->submissionResponse($request, $redirectUrl, $successMessage, null, $flash);

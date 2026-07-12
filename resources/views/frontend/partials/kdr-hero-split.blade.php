@@ -1,5 +1,5 @@
 {{--
-  Cinematic split hero — copy left, full-bleed fleet image right.
+  Full-bleed cinematic hero — image fills the viewport; copy is headline + CTAs only.
 --}}
 @php
     $heroSlides = ($heroSlides ?? collect())->filter(fn ($s) => filled($s->image));
@@ -10,19 +10,15 @@
     $headline = $useIntro && $intro->headline
         ? $intro->headline
         : ($defaultHeroTitle ?? optional($setting)->tagline ?? 'Premium car rentals in Kigali');
-    $subline = $useIntro && $intro->hook
-        ? $intro->hook
-        : ($defaultHeroSubtitle ?? 'Self-drive and chauffeur rentals — daily, weekly & monthly across Rwanda.');
-    $highlight = $useIntro ? $intro->hook_highlight : null;
 
     $ctaPrimaryLabel = $useIntro ? $intro->cta_primary_label : 'Browse our fleet';
     $ctaPrimaryUrl = $useIntro ? $intro->ctaPrimaryHref() : route('showCars');
     $ctaSecondaryLabel = $useIntro && $intro->cta_secondary_label
         ? $intro->cta_secondary_label
-        : 'List your car with us';
+        : 'Contact us';
     $ctaSecondaryUrl = $useIntro && $intro->ctaSecondaryHref()
         ? $intro->ctaSecondaryHref()
-        : route('listYourCar');
+        : route('contact');
 
     $headlineHtml = e($headline);
     if (preg_match('/^(.*\b)(to us\.?)$/iu', trim($headline), $m)) {
@@ -41,7 +37,7 @@
     $heroFromPrice = $heroFromPrice ?? null;
 @endphp
 
-<section class="kdr-hero-split mt-hero-cinematic" aria-label="Welcome">
+<section class="kdr-hero-split mt-hero-cinematic mt-hero-cinematic--fullscreen" aria-label="Welcome">
     <div class="mt-hero-cinematic__media" aria-hidden="true">
         @include('frontend.partials.kdr-hero-slider-visual', [
             'heroSlides' => $heroSlides,
@@ -57,34 +53,6 @@
         <div class="mt-hero-cinematic__copy kdr-hero-split__copy">
             <span class="kdr-hero-split__eyebrow">{{ $eyebrow }}</span>
             <h1 class="kdr-hero-split__title">{!! $headlineHtml !!}</h1>
-            <p class="kdr-hero-split__sub">
-                @if($useIntro && $highlight)
-                    {!! $intro->hookHtml() !!}
-                @else
-                    {{ $subline }}
-                @endif
-            </p>
-
-            @if($fleetCount > 0 || $heroFromPrice)
-            <div class="mt-hero-stats" aria-label="Fleet highlights">
-                @if($fleetCount > 0)
-                <div class="mt-hero-stats__item">
-                    <span class="mt-hero-stats__value">{{ $fleetCount }}</span>
-                    <span class="mt-hero-stats__label">Vehicles ready</span>
-                </div>
-                @endif
-                @if($heroFromPrice)
-                <div class="mt-hero-stats__item">
-                    <span class="mt-hero-stats__value">{{ formatRwf($heroFromPrice) }}</span>
-                    <span class="mt-hero-stats__label">From / day</span>
-                </div>
-                @endif
-                <div class="mt-hero-stats__item">
-                    <span class="mt-hero-stats__value">7</span>
-                    <span class="mt-hero-stats__label">Seats · SUV</span>
-                </div>
-            </div>
-            @endif
 
             <div class="kdr-hero-split__actions">
                 <a href="{{ $ctaPrimaryUrl }}" class="kdr-hero-btn kdr-hero-btn--primary">
@@ -96,12 +64,6 @@
                     <span>{{ $ctaSecondaryLabel }}</span>
                 </a>
             </div>
-
-            <ul class="kdr-hero-split__trust" aria-label="Why book with us">
-                <li><i class="fas fa-tag" aria-hidden="true"></i> Clear daily rates</li>
-                <li><i class="fas fa-plane-arrival" aria-hidden="true"></i> Airport pickup</li>
-                <li><i class="fas fa-user-tie" aria-hidden="true"></i> With or without driver</li>
-            </ul>
         </div>
     </div>
 </section>

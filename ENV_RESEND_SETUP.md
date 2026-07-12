@@ -44,5 +44,10 @@ QUEUE_CONNECTION=redis
 ## Testing
 
 After deployment, test by:
-1. Creating an accommodation booking (guest receives BookingConfirmation)
-2. Confirming a trip reservation in admin (guest receives ReservationConfirmed)
+1. Submitting a car booking with a real email — customer receives “We received your request” and admin receives a new booking alert
+2. Confirming the booking in **Admin → Car bookings** — customer receives “Your booking is confirmed”
+3. Cancelling / marking unavailable — customer receives the update email
+4. Creating an accommodation booking (guest receives BookingConfirmation)
+5. Confirming a trip reservation in admin (guest receives ReservationConfirmed)
+
+Car booking emails use Laravel `Mail` with your configured mailer (`MAIL_MAILER=resend` in production).
