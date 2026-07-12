@@ -747,6 +747,24 @@ body.masai-travels .kdr-why-section--parallax {
     padding: clamp(3rem, 8vh, 5rem) 0;
 }
 
+body.masai-travels .kdr-why-section--plain {
+    position: relative;
+    padding: clamp(3rem, 8vh, 5rem) 0;
+    background: var(--mt-black);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.masai-travels .kdr-why-section--plain .kdr-why-section__content {
+    position: relative;
+    z-index: 1;
+}
+
+body.masai-travels.theme-light .kdr-why-section--plain {
+    background: #f7f5f1;
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
 body.masai-travels .kdr-why-card {
     background: rgba(20, 20, 20, 0.92);
     border: 1px solid rgba(212, 175, 55, 0.12);

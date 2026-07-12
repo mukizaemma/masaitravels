@@ -11,18 +11,25 @@
         ['icon' => 'fa-map-marked-alt', 'title' => 'Local expertise', 'text' => 'Based in Rwanda — we know the routes and the roads.'],
     ];
 
+    // No background image on About / Updates — Book CTA below already has a full-bleed image.
+    $plainBackground = $plainBackground
+        ?? request()->routeIs('about', 'blogs', 'singleBlog');
+
     $whyBgFile = optional($setting)->why_trust_background_image ?? optional($setting)->home_background_image ?? null;
     $whyBgUrl = $whyBgFile
         ? asset('storage/images/site/' . ltrim($whyBgFile, '/'))
         : asset('assets/img/bg/breadcumb-bg-1.jpg');
 @endphp
 
-<section class="kdr-why-section kdr-why-section--parallax" aria-labelledby="kdr-why-heading">
+<section class="kdr-why-section {{ $plainBackground ? 'kdr-why-section--plain' : 'kdr-why-section--parallax' }}"
+         aria-labelledby="kdr-why-heading">
+    @unless($plainBackground)
     <div class="kdr-why-section__bg kdr-why-parallax-bg"
          style="background-image: url('{{ $whyBgUrl }}');"
          data-parallax-bg
          aria-hidden="true"></div>
     <div class="kdr-why-section__overlay" aria-hidden="true"></div>
+    @endunless
 
     <div class="container kdr-why-section__content">
         <div class="text-center mb-5">
@@ -47,6 +54,7 @@
     </div>
 </section>
 
+@unless($plainBackground)
 @push('scripts')
 <script>
 (function () {
@@ -80,3 +88,4 @@
 })();
 </script>
 @endpush
+@endunless
