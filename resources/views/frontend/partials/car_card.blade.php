@@ -14,11 +14,7 @@
         $price = $car->price_per_day ?: $car->price_per_month;
         $periodLabel = $car->price_per_day ? 'day' : 'month';
     }
-    $imgUrl = ($car->image && file_exists(storage_path('app/public/images/cars/' . $car->image)))
-        ? asset('storage/images/cars/' . $car->image)
-        : (file_exists(public_path('assets/img/masai/fleet-showcase.png'))
-            ? asset('assets/img/masai/fleet-showcase.png')
-            : asset('assets/img/tour/tour_3_1.jpg'));
+    $imgUrl = carImageUrl($car->image);
     $imgFocus = $imageFocus ?? 'center';
 @endphp
 <div class="kdr-car-card h-100">

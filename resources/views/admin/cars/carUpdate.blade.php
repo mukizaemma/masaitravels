@@ -76,7 +76,7 @@
                                     <div class="col-lg-4">
                                         <label class="form-label">Current Cover Image</label><br>
                                         @if($car->image)
-                                            <img src="{{ asset('storage/images/cars/' . $car->image) }}" width="150" class="rounded shadow-sm">
+                                            <img src="{{ carImageUrl($car->image) }}" width="150" class="rounded shadow-sm" alt="{{ $car->name }}">
                                         @else
                                             <p class="text-muted">No cover image</p>
                                         @endif
@@ -217,7 +217,7 @@
                                         @foreach($carImages as $carImage)
                                         <div class="col-md-4 col-sm-6 mb-4">
                                             <div class="card shadow" style="position: relative; overflow: hidden;">
-                                                <img src="{{ asset('storage/images/cars/' . $carImage->image) }}" 
+                                                <img src="{{ carImageUrl($carImage->image) }}" 
                                                     class="card-img-top rounded" alt="Car Image" style="width: 100%; height: 200px; object-fit: cover;">
                                                 <button onclick="confirmDelete('{{ route('deleteCarImage', $carImage->id) }}')" 
                                                         style="position: absolute; top: 10px; right: 10px; background: rgba(255, 0, 0, 0.8); color: white; border: none; padding: 6px 10px; border-radius: 50%; cursor: pointer; font-size: 18px;">
@@ -268,8 +268,9 @@
                     <div class="row mb-3">
                         <div class="col-lg-12">
                             <label for="image" class="form-label">Upload Images</label>
-                            <input type="file" name="images[]" class="form-control" id="image" multiple accept="image/*" required>
-                            <small class="text-muted">You can upload one or multiple images at once.</small>
+                            @include('partials.upload-image-hint')
+                            <input type="file" name="images[]" class="form-control" id="image" multiple accept="image/jpeg,image/png,image/webp,image/gif" required>
+                            <small class="text-muted">You can upload one or multiple images at once. File size is shown after you select files.</small>
                         </div>
                     </div>
                 </div>

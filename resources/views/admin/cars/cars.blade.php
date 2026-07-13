@@ -60,8 +60,8 @@
                                     {{-- Cover Image --}}
                                     <td>
                                         <a href="{{ route('editCar', $rs->id) }}">
-                                            <img src="{{ asset('storage/images/cars/' . $rs->image) }}"
-                                                alt="Hotel Image"
+                                            <img src="{{ carImageUrl($rs->image) }}"
+                                                alt="{{ $rs->name }}"
                                                 width="80px"
                                                 class="rounded shadow-sm">
                                         </a>

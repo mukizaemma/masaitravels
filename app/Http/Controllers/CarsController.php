@@ -10,7 +10,6 @@ use Illuminate\Support\Str;
 use App\Models\Tripimage;
 use App\Models\Carimage;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 
 class CarsController extends Controller
@@ -184,13 +183,10 @@ class CarsController extends Controller
                 'total_units' => 'nullable|integer|min:1',
             ]);
     
-            // Handle cover image update
+            // Handle cover image update — store new first; delete old after save if unused
+            $oldCoverImage = null;
             if ($request->hasFile('cover_image')) {
-                // Delete old cover image if exists
-                if ($car->image) {
-                Storage::delete('public/images/cars/' . $car->image);
-                }
-                
+                $oldCoverImage = $car->image;
                 $car->image = storeOptimizedImage($request->file('cover_image'), 'public/images/cars');
             }
     
@@ -223,6 +219,10 @@ class CarsController extends Controller
             }
     
             $car->save();
+
+            if ($oldCoverImage && $oldCoverImage !== $car->image) {
+                deleteUnusedCarImage($oldCoverImage);
+            }
     
             // Handle additional car images
             if ($request->hasFile('car_images')) {
@@ -250,22 +250,21 @@ class CarsController extends Controller
     {
         try {
             $car = Car::findOrFail($id);
-            
-            // Delete cover image
-            if ($car->image) {
-                Storage::delete('public/images/cars/' . $car->image);
-            }
-            
-            // Delete all car images
-            foreach ($car->images as $carImage) {
-                if ($carImage->image) {
-                    Storage::delete('public/images/cars/' . $carImage->image);
-                }
+            $coverImage = $car->image;
+            $galleryImages = $car->images()->get();
+
+            foreach ($galleryImages as $carImage) {
                 $carImage->delete();
             }
-            
+
             $car->delete();
-            
+
+            // Remove files only when no remaining car/gallery still uses them
+            deleteUnusedCarImage($coverImage);
+            foreach ($galleryImages as $carImage) {
+                deleteUnusedCarImage($carImage->image);
+            }
+
             return back()->with('success', 'Car deleted successfully');
         } catch (\Exception $e) {
             Log::error('Car delete error: ' . $e->getMessage());
@@ -312,13 +311,12 @@ class CarsController extends Controller
     {
         try {
             $carImage = Carimage::findOrFail($id);
-            
-            if ($carImage->image) {
-                Storage::delete('public/images/cars/' . $carImage->image);
-            }
-            
+            $basename = $carImage->image;
+            $galleryId = $carImage->id;
+
             $carImage->delete();
-            
+            deleteUnusedCarImage($basename, null, $galleryId);
+
             return back()->with('success', 'Image deleted successfully');
         } catch (\Exception $e) {
             Log::error('Delete car image error: ' . $e->getMessage());

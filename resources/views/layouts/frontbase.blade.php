@@ -527,6 +527,7 @@ modal Area
     </script>
     <script src="{{ asset('assets/js/kdr-channel-submit.js') }}" defer></script>
     <script src="{{ asset('assets/js/kdr-scroll-reveal.js') }}" defer></script>
+    <script src="{{ asset('assets/js/image-upload-optimize.js') }}" defer></script>
     @stack('scripts')
 
 </body>

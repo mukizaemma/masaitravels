@@ -34,31 +34,46 @@ class ImageUploadService
         $size = $file->getSize() ?: 0;
 
         if ($size > 0 && $size <= self::MAX_BYTES) {
-            $path = $file->store($directory);
-
-            return basename($path);
+            return $this->storeOriginal($file, $directory);
         }
 
         try {
             $optimized = $this->optimizeToTarget($file);
             if ($optimized === null) {
-                $path = $file->store($directory);
-
-                return basename($path);
+                return $this->storeOriginal($file, $directory);
             }
 
             [$binary, $extension] = $optimized;
             $filename = Str::random(40) . '.' . $extension;
             $storagePath = $directory . '/' . $filename;
-            Storage::put($storagePath, $binary);
+            $written = Storage::put($storagePath, $binary);
+
+            if (! $written || ! Storage::exists($storagePath)) {
+                Log::warning('Optimized image write failed, storing original instead');
+
+                return $this->storeOriginal($file, $directory);
+            }
 
             return $filename;
         } catch (Throwable $e) {
             Log::warning('Image optimize failed, storing original: ' . $e->getMessage());
-            $path = $file->store($directory);
 
-            return basename($path);
+            return $this->storeOriginal($file, $directory);
         }
+    }
+
+    /**
+     * Store the uploaded file as-is and return its basename.
+     */
+    protected function storeOriginal(UploadedFile $file, string $directory): string
+    {
+        $path = $file->store($directory);
+
+        if (! $path || ! Storage::exists($path)) {
+            throw new \RuntimeException('Failed to store uploaded image.');
+        }
+
+        return basename($path);
     }
 
     /**
@@ -310,7 +325,7 @@ class ImageUploadService
 
     public static function hintText(): string
     {
-        return 'Max stored size: 700 KB. Files under 700 KB are kept as-is; larger files are auto-resized (we avoid compressing below ~400 KB when possible). Accepted: JPG, PNG, WebP, GIF.';
+        return 'Max upload size after optimize: 700 KB. Files under 700 KB are kept as-is; larger files are auto-resized in your browser toward 400–700 KB. You will see the file size before you submit. Accepted: JPG, PNG, WebP, GIF.';
     }
 
     public static function maxUploadKb(): int

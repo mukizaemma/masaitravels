@@ -72,3 +72,56 @@ if (! function_exists('storeOptimizedImage')) {
         return app(\App\Services\ImageUploadService::class)->store($file, $directory);
     }
 }
+
+if (! function_exists('carImageUrl')) {
+    /**
+     * Public URL for a car cover/gallery basename, or a fallback if missing.
+     */
+    function carImageUrl(?string $basename, ?string $fallback = null): string
+    {
+        $basename = $basename ? ltrim($basename, '/') : null;
+
+        if ($basename && is_file(storage_path('app/public/images/cars/' . $basename))) {
+            return asset('storage/images/cars/' . $basename);
+        }
+
+        if ($fallback) {
+            return $fallback;
+        }
+
+        if (is_file(public_path('assets/img/masai/fleet-showcase.png'))) {
+            return asset('assets/img/masai/fleet-showcase.png');
+        }
+
+        return asset('assets/img/tour/tour_3_1.jpg');
+    }
+}
+
+if (! function_exists('deleteUnusedCarImage')) {
+    /**
+     * Delete a car image file only when no car or gallery row still references it.
+     */
+    function deleteUnusedCarImage(?string $basename, ?int $exceptCarId = null, ?int $exceptGalleryId = null): void
+    {
+        $basename = $basename ? ltrim($basename, '/') : null;
+        if (! $basename) {
+            return;
+        }
+
+        $carsQuery = \App\Models\Car::where('image', $basename);
+        if ($exceptCarId) {
+            $carsQuery->where('id', '!=', $exceptCarId);
+        }
+
+        $galleryQuery = \App\Models\Carimage::where('image', $basename);
+        if ($exceptGalleryId) {
+            $galleryQuery->where('id', '!=', $exceptGalleryId);
+        }
+
+        if ($carsQuery->exists() || $galleryQuery->exists()) {
+            return;
+        }
+
+        \Illuminate\Support\Facades\Storage::delete('public/images/cars/' . $basename);
+    }
+}
