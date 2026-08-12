@@ -28,7 +28,7 @@ class AdminBookingsController extends Controller
         $query = HotelBooking::with($with);
 
         $user = auth()->user();
-        $isAdmin = $user && ($user->role == '1' || $user->role == 2);
+        $isAdmin = $user && $user->isAdmin();
         if (! $isAdmin) {
             $query->where(function ($q) use ($user) {
                 $q->whereHas('property', function ($q2) use ($user) {
@@ -116,7 +116,7 @@ class AdminBookingsController extends Controller
             }
         }
         $user = auth()->user();
-        $isAdmin = $user && ($user->role == 1 || $user->role == 2);
+        $isAdmin = $user && $user->isAdmin();
         $isOwner = !$isAdmin && $booking->property && $booking->property->owner_id == $user->id;
         $setting = \App\Models\Setting::first();
 
@@ -177,7 +177,7 @@ class AdminBookingsController extends Controller
         ]);
 
         $user = auth()->user();
-        $isAdmin = $user && ($user->role == '1' || $user->role == 2);
+        $isAdmin = $user && $user->isAdmin();
         $authorType = $isAdmin ? 'staff' : 'owner';
         $authorLabel = $isAdmin ? 'Kigali Drive Rentals team' : 'Property';
         $authorName = $user->name ?? 'Team';
@@ -228,7 +228,7 @@ class AdminBookingsController extends Controller
         ]);
 
         $user = auth()->user();
-        $isAdmin = $user && ($user->role == 1 || $user->role == 2);
+        $isAdmin = $user && $user->isAdmin();
         $isOwner = $booking->property && $booking->property->owner_id == $user->id;
         if (!$isAdmin && !$isOwner) {
             abort(403);
@@ -255,7 +255,7 @@ class AdminBookingsController extends Controller
     public function approveStayModification($bookingId, $modificationId)
     {
         $user = auth()->user();
-        if (!$user || ($user->role != 1 && $user->role != 2)) {
+        if (!$user || !$user->isAdmin()) {
             abort(403);
         }
         $mod = BookingStayModification::where('hotel_booking_id', $bookingId)->findOrFail($modificationId);
@@ -296,7 +296,7 @@ class AdminBookingsController extends Controller
     public function rejectStayModification(Request $request, $bookingId, $modificationId)
     {
         $user = auth()->user();
-        if (!$user || ($user->role != 1 && $user->role != 2)) {
+        if (!$user || !$user->isAdmin()) {
             abort(403);
         }
         $mod = BookingStayModification::where('hotel_booking_id', $bookingId)->findOrFail($modificationId);

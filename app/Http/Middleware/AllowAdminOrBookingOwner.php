@@ -18,7 +18,7 @@ class AllowAdminOrBookingOwner
             return redirect()->route('login');
         }
 
-        if ($user->role == '1' || $user->role == 2) {
+        if ($user->isAdmin()) {
             return $next($request);
         }
 

@@ -22,6 +22,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::middleware('superadmin')->group(function () {
         Route::get('/Users', [App\Http\Controllers\AdminController::class, 'users'])->name('users');
+        Route::post('/Users', [App\Http\Controllers\AdminController::class, 'storeStaffUser'])->name('admin.users.store');
         Route::get('/Users/{id}/show', [App\Http\Controllers\AdminController::class, 'showUser'])->name('admin.users.show');
         Route::post('/Users/{id}/update', [App\Http\Controllers\AdminController::class, 'updateUser'])->name('admin.users.update');
         Route::post('/Users/{id}/password', [App\Http\Controllers\AdminController::class, 'setUserPassword'])->name('admin.users.set-password');

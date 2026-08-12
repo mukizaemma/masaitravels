@@ -15,12 +15,8 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->check()) {
-            $role = (int) (auth()->user()->role ?? 0);
-
-            if (in_array($role, [1, 2], true)) {
-                return $next($request);
-            }
+        if (auth()->check() && auth()->user()->isAdmin()) {
+            return $next($request);
         }
     
         return redirect('/')->with('error', 'Logged in as a Guest.');

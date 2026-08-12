@@ -19,7 +19,7 @@ class PruneUnverifiedUsers extends Command
         $query = User::query()
             ->whereNull('email_verified_at')
             ->where('created_at', '<', $cutoff)
-            ->whereNotIn('role', [1, 2])
+            ->whereNotIn('role', User::panelRoles())
             ->where('email', '!=', 'admin@iremetech.com');
 
         $count = $query->count();

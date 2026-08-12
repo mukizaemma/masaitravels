@@ -46,8 +46,8 @@ class LoginResponse implements LoginResponseContract
                 ->with('message', 'Please verify your email address before accessing the system.');
         }
 
-        // Email is verified — admins (role 1 or 2) go to dashboard
-        if (in_array((int) ($user->role ?? 0), [1, 2], true)) {
+        // Email is verified — panel staff (admin / editor / super admin) go to dashboard
+        if ($user->isAdmin()) {
             $adminRedirectUrl = route('dashboard');
 
             $redirect = $request->wantsJson()

@@ -23,8 +23,8 @@ class RedirectIfAuthenticated
             if (Auth::guard($guard)->check()) {
                 $user = Auth::guard($guard)->user();
                 
-                // Redirect admins to dashboard, regular users to home
-                if ($user && in_array((int) ($user->role ?? 0), [1, 2], true)) {
+                // Redirect panel staff to dashboard, regular users to home
+                if ($user && $user->isAdmin()) {
                     return redirect()->route('dashboard');
                 }
                 

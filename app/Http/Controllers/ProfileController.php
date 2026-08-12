@@ -61,6 +61,6 @@ class ProfileController extends Controller
 
     private function userIsAdmin($user): bool
     {
-        return in_array((int) ($user->role ?? 0), [1, 2], true);
+        return $user && $user->isAdmin();
     }
 }

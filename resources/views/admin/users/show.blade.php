@@ -99,6 +99,7 @@
                                             <label for="edit_role" class="form-label">Role</label>
                                             <select name="role" id="edit_role" class="form-select" required>
                                                 <option value="0" {{ (string) old('role', $user->role) === '0' || (int) old('role', $user->role) === 0 ? 'selected' : '' }}>User</option>
+                                                <option value="3" {{ (string) old('role', $user->role) === '3' || (int) old('role', $user->role) === 3 ? 'selected' : '' }}>Editor</option>
                                                 <option value="2" {{ (string) old('role', $user->role) === '2' || (int) old('role', $user->role) === 2 ? 'selected' : '' }}>Admin</option>
                                                 <option value="1" {{ (string) old('role', $user->role) === '1' || (int) old('role', $user->role) === 1 ? 'selected' : '' }}>Super Admin</option>
                                             </select>

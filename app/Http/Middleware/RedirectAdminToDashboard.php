@@ -21,8 +21,8 @@ class RedirectAdminToDashboard
         if (Auth::check()) {
             $user = Auth::user();
             
-            // If user is admin (role == 1), redirect to dashboard when accessing frontend
-            if ($user->role == 1) {
+            // Panel staff → dashboard when accessing frontend
+            if ($user->isAdmin()) {
                 // Check if current path is an admin path
                 $isAdminPath = $request->is('dashboard*')
                             || $request->is('my-properties*')

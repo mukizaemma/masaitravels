@@ -32,8 +32,11 @@
                                 @endif
                             @endif
                         </h6>
-                        <div class="d-flex gap-2 align-items-center">
+                        <div class="d-flex gap-2 align-items-center flex-wrap">
                             @if(isset($isSuperAdmin) && $isSuperAdmin)
+                                <button type="button" class="btn btn-success btn-sm" data-toggle="modal" data-target="#addStaffUserModal" data-bs-toggle="modal" data-bs-target="#addStaffUserModal">
+                                    <i class="fas fa-user-plus me-1"></i>Add Admin User
+                                </button>
                                 {{-- Only super admin can see admins --}}
                                 <a href="{{ route('users', ['filter' => 'admins']) }}" 
                                    class="btn {{ (isset($filter) && $filter == 'admins') ? 'btn-primary' : 'btn-outline-primary' }} btn-sm">
@@ -174,21 +177,18 @@
                             <tbody>
                                 @forelse($users as $user)
                                 @php
-                                    $roleVal = $user->role;
-                                    if ($roleVal == 1 || $roleVal === '1') {
-                                        $roleLabel = 'Super Admin';
-                                        $roleClass = 'bg-danger';
-                                    } elseif ($roleVal == 2 || $roleVal === '2') {
-                                        $roleLabel = 'Admin';
-                                        $roleClass = 'bg-primary';
-                                    } else {
-                                        $roleLabel = 'User';
-                                        $roleClass = 'bg-secondary';
-                                    }
+                                    $roleVal = (int) ($user->role ?? 0);
+                                    $roleLabel = $user->roleLabel();
+                                    $roleClass = match ($roleVal) {
+                                        1 => 'bg-danger',
+                                        2 => 'bg-primary',
+                                        3 => 'bg-info',
+                                        default => 'bg-secondary',
+                                    };
                                     $listingTotal = (int) ($user->properties_count ?? 0) + (int) ($user->owned_hotels_count ?? 0);
                                     $guestBookings = (int) ($user->guest_bookings_count ?? 0);
                                     $hostBookings = (int) ($user->host_bookings_count ?? 0);
-                                    $canBulkDeleteRow = !empty($canBulkDeleteSelected) && (int)($user->role ?? 0) !== 1;
+                                    $canBulkDeleteRow = !empty($canBulkDeleteSelected) && ! $user->isAdmin();
                                 @endphp
                                 <tr>
                                     @if(!empty($canBulkDeleteSelected))
@@ -275,6 +275,61 @@
                             </tbody>
                         </table>
                     </div>
+
+                    @if(isset($isSuperAdmin) && $isSuperAdmin)
+                        <div class="modal fade" id="addStaffUserModal" tabindex="-1" role="dialog" aria-labelledby="addStaffUserModalLabel" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content text-start">
+                                    <form method="POST" action="{{ route('admin.users.store') }}">
+                                        @csrf
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="addStaffUserModalLabel">Add Admin User</h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            @if($errors->any() && old('_token'))
+                                                <div class="alert alert-danger">
+                                                    <ul class="mb-0 ps-3">@foreach($errors->all() as $err)<li>{{ $err }}</li>@endforeach</ul>
+                                                </div>
+                                            @endif
+                                            <div class="mb-3">
+                                                <label for="staff_name" class="form-label">Name</label>
+                                                <input type="text" name="name" id="staff_name" class="form-control" value="{{ old('name') }}" required maxlength="255">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="staff_email" class="form-label">Email</label>
+                                                <input type="email" name="email" id="staff_email" class="form-control" value="{{ old('email') }}" required maxlength="255">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="staff_role" class="form-label">Role</label>
+                                                <select name="role" id="staff_role" class="form-select form-control" required>
+                                                    <option value="2" {{ (string) old('role', '2') === '2' ? 'selected' : '' }}>Admin</option>
+                                                    <option value="3" {{ (string) old('role') === '3' ? 'selected' : '' }}>Editor</option>
+                                                </select>
+                                                <small class="text-muted">Both can access the admin panel. Only you (super admin) can manage users.</small>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="staff_password" class="form-label">Password</label>
+                                                <input type="password" name="password" id="staff_password" class="form-control" required minlength="8" autocomplete="new-password">
+                                            </div>
+                                            <div class="mb-0">
+                                                <label for="staff_password_confirmation" class="form-label">Confirm password</label>
+                                                <input type="password" name="password_confirmation" id="staff_password_confirmation" class="form-control" required minlength="8" autocomplete="new-password">
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal" data-bs-dismiss="modal">Cancel</button>
+                                            <button type="submit" class="btn btn-success">
+                                                <i class="fas fa-user-plus me-1"></i>Create account
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
 
                     @if(!empty($canBulkDeleteSelected))
                         <div class="modal fade" id="bulkDeleteConfirmModal" tabindex="-1" role="dialog" aria-labelledby="bulkDeleteConfirmModalLabel" aria-hidden="true">
@@ -433,6 +488,17 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+    // Re-open add-staff modal when validation failed
+    @if($errors->any() && old('email') !== null && isset($isSuperAdmin) && $isSuperAdmin)
+    if (window.jQuery && typeof window.jQuery.fn.modal === 'function') {
+        window.jQuery('#addStaffUserModal').modal('show');
+    } else {
+        const addModal = document.getElementById('addStaffUserModal');
+        if (addModal && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            bootstrap.Modal.getOrCreateInstance(addModal).show();
+        }
+    }
+    @endif
 });
 </script>
 @endsection

@@ -14,7 +14,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 use App\Mail\CommentApprovalNotification;
 use App\Models\BlogComment;
 use App\Models\Message;
@@ -108,19 +110,18 @@ class AdminController extends Controller
         }
         
         if ($filter === 'admins' && $isSuperAdmin) {
-            // Super admin viewing admins only (role == 1)
-            $query->where('role', 1);
+            // Staff accounts: super admin, admin, editor
+            $query->whereIn('role', User::panelRoles());
         } elseif ($filter === 'users') {
-            // Viewing regular users only (role != 1 or null)
-            $query->where(function($q) {
-                $q->where('role', '!=', 1)->orWhereNull('role');
+            // Viewing regular users only
+            $query->where(function ($q) {
+                $q->whereNotIn('role', User::panelRoles())->orWhereNull('role');
             });
         } elseif ($filter === 'all') {
-            // View all - but exclude admins (role == 1) for non-super-admins
+            // View all - but exclude staff for non-super-admins
             if (!$isSuperAdmin) {
-                // Regular admins should not see other admins (role == 1) in "all" view
-                $query->where(function($q) {
-                    $q->where('role', '!=', 1)->orWhereNull('role');
+                $query->where(function ($q) {
+                    $q->whereNotIn('role', User::panelRoles())->orWhereNull('role');
                 });
             }
             // Super admin can see everyone including admins (no filter needed)
@@ -138,7 +139,7 @@ class AdminController extends Controller
         $segment = $request->input('segment');
         $nonAdminScope = function ($q) {
             $q->where(function ($w) {
-                $w->where('role', '!=', 1)->orWhereNull('role');
+                $w->whereNotIn('role', User::panelRoles())->orWhereNull('role');
             });
         };
 
@@ -223,7 +224,7 @@ class AdminController extends Controller
         $deleted = User::query()
             ->whereIn('id', $ids)
             ->where(function ($q) {
-                $q->where('role', '!=', 1)->orWhereNull('role');
+                $q->whereNotIn('role', User::panelRoles())->orWhereNull('role');
             })
             ->delete();
 
@@ -263,7 +264,7 @@ class AdminController extends Controller
         $user = User::findOrFail($id);
 
         $validated = $request->validate([
-            'role' => 'required|in:0,1,2',
+            'role' => 'required|in:0,1,2,3',
             'status' => 'required|in:Active,Inactive',
         ]);
 
@@ -276,6 +277,42 @@ class AdminController extends Controller
         $user->save();
 
         return redirect()->back()->with('success', 'User account updated successfully.');
+    }
+
+    /**
+     * Create a new admin or editor account (super admin only).
+     */
+    public function storeStaffUser(Request $request)
+    {
+        $isSuperAdmin = Auth::check() && Auth::user()->isSuperAdmin();
+        if (!$isSuperAdmin) {
+            return redirect()->route('dashboard')->with('error', 'Only the super admin can create admin users.');
+        }
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
+            'role' => 'required|in:2,3',
+        ], [
+            'role.in' => 'Role must be Admin or Editor.',
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'role' => (int) $validated['role'],
+            'status' => 'Active',
+            'email_verified_at' => now(),
+            'user_id' => (string) Str::uuid(),
+        ]);
+
+        $label = $user->roleLabel();
+
+        return redirect()
+            ->route('users', ['filter' => 'admins'])
+            ->with('success', "{$label} account created for {$user->email}.");
     }
 
     /**

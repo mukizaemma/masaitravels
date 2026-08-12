@@ -130,14 +130,40 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Property::class, 'owner_id')->where('property_type', 'apartment');
     }
 
+    public const ROLE_USER = 0;
+    public const ROLE_SUPER_ADMIN = 1;
+    public const ROLE_ADMIN = 2;
+    public const ROLE_EDITOR = 3;
+
+    /** Roles that may access the admin panel. */
+    public static function panelRoles(): array
+    {
+        return [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_EDITOR];
+    }
+
     public function isAdmin(): bool
     {
-        return in_array((int) ($this->role ?? 0), [1, 2], true);
+        return in_array((int) ($this->role ?? 0), self::panelRoles(), true);
+    }
+
+    public function isEditor(): bool
+    {
+        return (int) ($this->role ?? 0) === self::ROLE_EDITOR;
     }
 
     public function isSuperAdmin(): bool
     {
         return strtolower((string) $this->email) === 'admin@iremetech.com';
+    }
+
+    public function roleLabel(): string
+    {
+        return match ((int) ($this->role ?? 0)) {
+            self::ROLE_SUPER_ADMIN => 'Super Admin',
+            self::ROLE_ADMIN => 'Admin',
+            self::ROLE_EDITOR => 'Editor',
+            default => 'User',
+        };
     }
 
     /**
